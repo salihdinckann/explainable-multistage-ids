@@ -1,0 +1,11 @@
+Dataset,Step,Before,Removed,After
+CIC-IoT-2023,NaN / Inf,"46,686,579",0,"46,686,579"
+CIC-IoT-2023,Negative values,"46,686,579",0,"46,686,579"
+CIC-IoT-2023,Duplicate rows,"46,686,579","18,846,009","27,840,570"
+IoMT CIC-BCCC 2024,Non-TCP attack rows,"3,385,313","11,474","3,373,839"
+IoMT CIC-BCCC 2024,NaN / Inf,"3,373,839",0,"3,373,839"
+IoMT CIC-BCCC 2024,Negative IAT,"3,373,839",16,"3,373,823"
+IoMT CIC-BCCC 2024,Duplicate rows,"3,373,823","751,107","2,622,716"
+DataSense CIC-IIoT 2025,NaN / Inf,"227,191",0,"227,191"
+DataSense CIC-IIoT 2025,Empty window,"227,191","79,133","148,058"
+DataSense CIC-IIoT 2025,Duplicate rows,"148,058",730,"147,328"

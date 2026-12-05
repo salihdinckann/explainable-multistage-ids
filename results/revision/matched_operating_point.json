@@ -1,0 +1,197 @@
+{
+ "datasense2025": {
+  "reproduces_stored_rates": true,
+  "test_benign": 13376,
+  "test_attack": 16023,
+  "auc_multi": 0.9970224984225726,
+  "auc_single": 0.9966819060489301,
+  "default_far": [
+   0.002766148325358852,
+   0.12701854066985646
+  ],
+  "matched": [
+   {
+    "target": 0.95,
+    "multi": {
+     "threshold": 0.995970606803894,
+     "detection": 0.9498221306871373,
+     "false_alarm": 0.0
+    },
+    "single": {
+     "threshold": 0.9966873526573181,
+     "detection": 0.9500717718279973,
+     "false_alarm": 0.0
+    }
+   },
+   {
+    "target": 0.98,
+    "multi": {
+     "threshold": 0.18272213637828827,
+     "detection": 0.9794046058790489,
+     "false_alarm": 0.029904306220095694
+    },
+    "single": {
+     "threshold": 0.874594509601593,
+     "detection": 0.9800911190164139,
+     "false_alarm": 0.04986543062200957
+    }
+   },
+   {
+    "target": 0.99,
+    "multi": {
+     "threshold": 0.08175491541624069,
+     "detection": 0.9890782000873743,
+     "false_alarm": 0.11864533492822966
+    },
+    "single": {
+     "threshold": 0.7469009757041931,
+     "detection": 0.9901391749360294,
+     "false_alarm": 0.1299342105263158
+    }
+   },
+   {
+    "target": 0.995,
+    "multi": {
+     "threshold": 0.05623524636030197,
+     "detection": 0.9940086126193597,
+     "false_alarm": 0.18092105263157895
+    },
+    "single": {
+     "threshold": 0.6561489105224609,
+     "detection": 0.9945078949010797,
+     "false_alarm": 0.19632177033492823
+    }
+   }
+  ]
+ },
+ "iomt2024": {
+  "reproduces_stored_rates": true,
+  "test_benign": 6454,
+  "test_attack": 518089,
+  "auc_multi": 0.9999357573888933,
+  "auc_single": 0.9999601644431645,
+  "default_far": [
+   0.0023241400681747754,
+   0.005113108149984506
+  ],
+  "matched": [
+   {
+    "target": 0.95,
+    "multi": {
+     "threshold": 0.9997021555900574,
+     "detection": 0.9491670350074987,
+     "false_alarm": 0.0
+    },
+    "single": {
+     "threshold": 0.9997133612632751,
+     "detection": 0.9499564746597592,
+     "false_alarm": 0.0
+    }
+   },
+   {
+    "target": 0.98,
+    "multi": {
+     "threshold": 0.9974390268325806,
+     "detection": 0.9804994894699559,
+     "false_alarm": 0.0
+    },
+    "single": {
+     "threshold": 0.9984585642814636,
+     "detection": 0.9798818349742998,
+     "false_alarm": 0.0
+    }
+   },
+   {
+    "target": 0.99,
+    "multi": {
+     "threshold": 0.9876922965049744,
+     "detection": 0.9899862764891746,
+     "false_alarm": 0.00046482801363495507
+    },
+    "single": {
+     "threshold": 0.9973131418228149,
+     "detection": 0.9898781869524348,
+     "false_alarm": 0.00046482801363495507
+    }
+   },
+   {
+    "target": 0.995,
+    "multi": {
+     "threshold": 0.9204216599464417,
+     "detection": 0.9952633620864368,
+     "false_alarm": 0.0012395413696932136
+    },
+    "single": {
+     "threshold": 0.9934041500091553,
+     "detection": 0.9951436915279035,
+     "false_alarm": 0.0007747133560582584
+    }
+   }
+  ]
+ },
+ "ciciot2023": {
+  "reproduces_stored_rates": true,
+  "test_benign": 219631,
+  "test_attack": 5348482,
+  "auc_multi": 0.9985643803539418,
+  "auc_single": 0.9985995615194418,
+  "default_far": [
+   0.0016254536017228898,
+   0.2147465521715969
+  ],
+  "matched": [
+   {
+    "target": 0.95,
+    "multi": {
+     "threshold": 0.9999816417694092,
+     "detection": 0.9499588855305112,
+     "false_alarm": 0.0
+    },
+    "single": {
+     "threshold": 0.9999679923057556,
+     "detection": 0.9500275031307949,
+     "false_alarm": 0.0
+    }
+   },
+   {
+    "target": 0.98,
+    "multi": {
+     "threshold": 0.9787364602088928,
+     "detection": 0.9799690828163954,
+     "false_alarm": 4.553091321352632e-06
+    },
+    "single": {
+     "threshold": 0.9986268281936646,
+     "detection": 0.979970204630024,
+     "false_alarm": 0.00035969421438685796
+    }
+   },
+   {
+    "target": 0.99,
+    "multi": {
+     "threshold": 0.1811504364013672,
+     "detection": 0.9899822042964714,
+     "false_alarm": 0.00928830629555937
+    },
+    "single": {
+     "threshold": 0.9785587191581726,
+     "detection": 0.990021654742411,
+     "false_alarm": 0.017060433181108312
+    }
+   },
+   {
+    "target": 0.995,
+    "multi": {
+     "threshold": 0.034900691360235214,
+     "detection": 0.9950526149288714,
+     "false_alarm": 0.06930715609362977
+    },
+    "single": {
+     "threshold": 0.8978443741798401,
+     "detection": 0.9950819690521535,
+     "false_alarm": 0.0778305430472019
+    }
+   }
+  ]
+ }
+}

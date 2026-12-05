@@ -1,0 +1,25 @@
+Dataset,True subtype,Predicted as,Records,Share of true subtype
+CIC-IoT-2023,ddos udp flood,dos udp flood,"213,728",19.7%
+CIC-IoT-2023,ddos tcp flood,dos tcp flood,"111,678",36.6%
+CIC-IoT-2023,dos udp flood,ddos udp flood,"85,803",14.5%
+CIC-IoT-2023,ddos syn flood,dos syn flood,"68,396",18.1%
+CIC-IoT-2023,ddos synonymousip flood,ddos syn flood,"63,922",10.5%
+CIC-IoT-2023,dos syn flood,ddos syn flood,"62,391",19.2%
+CIC-IoT-2023,dos tcp flood,ddos tcp flood,"36,821",10.4%
+CIC-IoT-2023,ddos synonymousip flood,dos syn flood,"31,177",5.1%
+IoMT CIC-BCCC 2024,recon port scan,recon os scan,"7,596",56.8%
+IoMT CIC-BCCC 2024,mqtt dos connect flood,mqtt ddos publish flood,"1,040",2.3%
+IoMT CIC-BCCC 2024,recon os scan,recon port scan,"1,031",12.2%
+IoMT CIC-BCCC 2024,recon port scan,recon vulnerability scan,976,7.3%
+IoMT CIC-BCCC 2024,recon os scan,recon vulnerability scan,452,5.4%
+IoMT CIC-BCCC 2024,mqtt dos connect flood,mqtt malformed,347,0.8%
+IoMT CIC-BCCC 2024,dos tcp flood,benign,106,0.0%
+IoMT CIC-BCCC 2024,mqtt ddos publish flood,benign,103,0.3%
+DataSense CIC-IIoT 2025,malware mirai udp flood,malware mirai syn flood,158,20.6%
+DataSense CIC-IIoT 2025,malware mirai syn flood,malware mirai udp flood,144,21.4%
+DataSense CIC-IIoT 2025,recon host disc arp ping,recon host disc tcp syn stealth,106,16.2%
+DataSense CIC-IIoT 2025,recon host disc udp ping,recon vuln scan,99,14.7%
+DataSense CIC-IIoT 2025,recon host disc tcp ack ping,recon host disc tcp syn ping,98,15.2%
+DataSense CIC-IIoT 2025,recon os scan,recon vuln scan,98,14.1%
+DataSense CIC-IIoT 2025,recon port scan,recon vuln scan,92,13.6%
+DataSense CIC-IIoT 2025,recon vuln scan,recon host disc udp ping,89,13.8%

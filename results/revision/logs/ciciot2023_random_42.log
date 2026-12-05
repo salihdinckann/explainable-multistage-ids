@@ -1,0 +1,42 @@
+=== ciciot2023_random_42
+  pool 2,660,672 | es 300,000 cal 928,019 sel 928,010 | test 5,568,113 | 34 classes
+    flat_class: {'trees': 212, 'train_rows': 2660672, 'es_rows': 300000, 'classes': 34, 'seconds': 184.0}
+    stage1_class: {'trees': 564, 'train_rows': 2660672, 'es_rows': 300000, 'classes': 2, 'seconds': 14.8}
+    stage2_class: {'trees': 287, 'train_rows': 2160672, 'es_rows': 288220, 'classes': 7, 'seconds': 43.6}
+    flat_hier: {'trees': 262, 'train_rows': 2660672, 'es_rows': 300000, 'classes': 34, 'seconds': 229.2}
+    stage1_hier: {'trees': 693, 'train_rows': 2660672, 'es_rows': 300000, 'classes': 2, 'seconds': 18.3}
+    stage2_hier: {'trees': 306, 'train_rows': 2160672, 'es_rows': 288220, 'classes': 7, 'seconds': 46.7}
+    stage3_bruteforce: {'note': 'single class, no model'}
+    stage3_ddos: {'trees': 210, 'train_rows': 1036366, 'es_rows': 187036, 'classes': 12, 'seconds': 29.3}
+    stage3_dos: {'trees': 183, 'train_rows': 350446, 'es_rows': 69104, 'classes': 4, 'seconds': 4.8}
+    stage3_mirai: {'trees': 256, 'train_rows': 299698, 'es_rows': 22554, 'classes': 3, 'seconds': 5.1}
+    stage3_recon: {'trees': 121, 'train_rows': 247624, 'es_rows': 3798, 'classes': 5, 'seconds': 4.6}
+    stage3_spoofing: {'trees': 995, 'train_rows': 200014, 'es_rows': 5296, 'classes': 2, 'seconds': 5.8}
+    stage3_web: {'trees': 133, 'train_rows': 17379, 'es_rows': 271, 'classes': 6, 'seconds': 3.6}
+    flat_cnn: {'epochs_run': 13, 'best_epoch': 10, 'train_rows': 2660672, 'es_rows': 300000, 'classes': 34, 'seconds': 164.0}
+  [PASS] Early-stopping, calibration and selection rows are disjoint
+  [PASS] Every confusion matrix adds up to all test rows
+  [PASS] Every threshold reaches its target detection rate on the selection part
+  [PASS] Hard and soft routing share the same attack score
+  [PASS] All scores are finite
+  [PASS] No prediction uses a subtype that was not trained
+  flat_class     AUC 0.99844 | FAR at 99% det. 2.166% | sel threshold: missed 0.987% FAR 2.258% subF1 0.6804 catF1 0.7009
+  flat_hier      AUC 0.99873 | FAR at 99% det. 1.091% | sel threshold: missed 1.001% FAR 1.087% subF1 0.6807 catF1 0.6923
+  flat_cnn       AUC 0.99825 | FAR at 99% det. 1.852% | sel threshold: missed 1.004% FAR 1.829% subF1 0.6278 catF1 0.6533
+  hard_class     AUC 0.99870 | FAR at 99% det. 1.364% | sel threshold: missed 1.001% FAR 1.357% subF1 0.6788 catF1 0.7073
+  hard_hier      AUC 0.99878 | FAR at 99% det. 0.910% | sel threshold: missed 1.005% FAR 0.891% subF1 0.6726 catF1 0.6912
+  soft_raw       AUC 0.99878 | FAR at 99% det. 0.910% | sel threshold: missed 1.005% FAR 0.891% subF1 0.6787 catF1 0.6899
+  soft_cal       AUC 0.99878 | FAR at 99% det. 0.910% | sel threshold: missed 1.005% FAR 0.891% subF1 0.6770 catF1 0.6897
+  adaptive_flat  AUC 0.99880 | FAR at 99% det. 0.902% | sel threshold: missed 1.005% FAR 0.884% subF1 0.6820 catF1 0.6931 | referred 18.7%
+  random_flat    AUC 0.99878 | FAR at 99% det. 0.907% | sel threshold: missed 1.005% FAR 0.888% subF1 0.6733 catF1 0.6910 | referred 18.6%
+  full_flat      AUC 0.99880 | FAR at 99% det. 0.902% | sel threshold: missed 1.005% FAR 0.884% subF1 0.6834 catF1 0.6945 | referred 100.0%
+  adaptive_cnn   AUC 0.99867 | FAR at 99% det. 0.969% | sel threshold: missed 1.002% FAR 0.961% subF1 0.6708 catF1 0.6819 | referred 18.7%
+  random_cnn     AUC 0.99877 | FAR at 99% det. 0.913% | sel threshold: missed 1.005% FAR 0.893% subF1 0.6716 catF1 0.6896 | referred 18.6%
+  full_cnn       AUC 0.99867 | FAR at 99% det. 0.969% | sel threshold: missed 1.002% FAR 0.961% subF1 0.6671 catF1 0.6797 | referred 100.0%
+  default flat_class FAR 22.020% missed 0.214% subF1 0.6702
+  default hard_class FAR 30.853% missed 0.110% subF1 0.6646
+  default flat_hier  FAR 1.723% missed 0.886% subF1 0.6837
+  default hard_hier  FAR 4.185% missed 0.587% subF1 0.6689
+  calibration {"stage1": {"raw": {"ece": 0.002800486477086622, "brier": 0.005391890558804189}, "cal": {"ece": 0.0004158647618787476, "brier": 0.005132950449547491}}, "subtype_given_attack": {"raw": {"ece": 0.02689216355676694, "mean_confidence": 0.8423307178339132, "accuracy": 0.8253611024586042}, "cal": {"ece": 0.030891689978562894, "mean_confidence": 0.8541418246205348, "accuracy": 0.8259227571486638}}}
+  19.19 min
+

@@ -1,0 +1,29 @@
+# Datasets: download them from Kaggle (see README); far too large for Git
+data/
+
+# Trained models and per-record predictions (hundreds of MB; reproduced by the scripts)
+results/models/
+results/predictions/
+results/revision/models/
+results/revision/pred/
+results/report_build/
+
+# Intermediate report specs (rebuilt by the report scripts; they hold local file paths)
+results/*_spec.json
+results/revision/report_spec.json
+
+# Copyrighted papers, the university's Word template, personal notes and drafts
+docs/references_src/
+docs/template/
+docs/Sunum_Rehberi_TR.*
+docs/*draft*.md
+docs/thesis_text_*.md
+
+# Node, Python and editor files
+node_modules/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+~$*
+*.tmp

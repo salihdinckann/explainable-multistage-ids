@@ -1,0 +1,418 @@
+{
+ "model": "xgboost",
+ "dataset": "iomt2024",
+ "stages": {
+  "1": {
+   "accuracy": 0.9990601342501949,
+   "macro_precision": 0.9654329590899321,
+   "macro_recall": 0.9983766192644694,
+   "macro_f1": 0.9813265802254645,
+   "weighted_f1": 0.9990761966235515,
+   "false_alarm_rate": 0.0023241400681747754,
+   "missed_attack_rate": 0.0009226214028863767,
+   "roc_auc": 0.9999357573888934,
+   "test_rows": 524543,
+   "confusion": [
+    [
+     6439,
+     15
+    ],
+    [
+     478,
+     517611
+    ]
+   ],
+   "classes": [
+    "benign",
+    "attack"
+   ],
+   "per_class": {
+    "benign": {
+     "precision": 0.9308948966314876,
+     "recall": 0.9976758599318252,
+     "f1": 0.9631291601226535,
+     "support": 6454
+    },
+    "attack": {
+     "precision": 0.9999710215483766,
+     "recall": 0.9990773785971137,
+     "f1": 0.9995240003282756,
+     "support": 518089
+    }
+   }
+  },
+  "2": {
+   "accuracy": 0.999482714359888,
+   "macro_precision": 0.9984083748284189,
+   "macro_recall": 0.9995856134997557,
+   "macro_f1": 0.9989962617332928,
+   "weighted_f1": 0.9994829600616036,
+   "test_rows": 518089,
+   "classes": [
+    "dos",
+    "mqtt",
+    "recon"
+   ],
+   "confusion": [
+    [
+     414670,
+     201,
+     35
+    ],
+    [
+     8,
+     79873,
+     15
+    ],
+    [
+     1,
+     8,
+     23278
+    ]
+   ],
+   "per_class": {
+    "dos": {
+     "precision": 0.9999782964654588,
+     "recall": 0.9994311964637773,
+     "f1": 0.9997046716129149,
+     "support": 414906
+    },
+    "mqtt": {
+     "precision": 0.9973901750705527,
+     "recall": 0.9997121257634926,
+     "f1": 0.9985498005975821,
+     "support": 79896
+    },
+    "recon": {
+     "precision": 0.9978566529492455,
+     "recall": 0.9996135182719973,
+     "f1": 0.9987343129893811,
+     "support": 23287
+    }
+   }
+  },
+  "3": {
+   "accuracy": 0.9773977057995827,
+   "macro_precision": 0.7555718711589363,
+   "macro_recall": 0.8774063957505236,
+   "macro_f1": 0.779901398507841,
+   "weighted_f1": 0.9766699585317706,
+   "test_rows": 518089,
+   "classes": [
+    "dos_tcp_flood",
+    "mqtt_ddos_publish_flood",
+    "mqtt_dos_connect_flood",
+    "mqtt_dos_publish_flood",
+    "mqtt_malformed",
+    "recon_os_scan",
+    "recon_port_scan",
+    "recon_vulnerability_scan"
+   ],
+   "confusion": [
+    [
+     414906,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     33873,
+     5,
+     19,
+     48,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1071,
+     43876,
+     32,
+     350,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     2,
+     178,
+     9,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     6,
+     1,
+     419,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     6919,
+     1052,
+     456
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     7629,
+     4754,
+     982
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     29,
+     12,
+     1454
+    ]
+   ],
+   "per_class": {
+    "dos_tcp_flood": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 414906
+    },
+    "mqtt_ddos_publish_flood": {
+     "precision": 0.9691568195473663,
+     "recall": 0.9978789217852408,
+     "f1": 0.9833081746400372,
+     "support": 33945
+    },
+    "mqtt_dos_connect_flood": {
+     "precision": 0.9997037982182324,
+     "recall": 0.9679454653753667,
+     "f1": 0.983568338227712,
+     "support": 45329
+    },
+    "mqtt_dos_publish_flood": {
+     "precision": 0.7739130434782608,
+     "recall": 0.9319371727748691,
+     "f1": 0.8456057007125891,
+     "support": 191
+    },
+    "mqtt_malformed": {
+     "precision": 0.5072639225181598,
+     "recall": 0.9721577726218097,
+     "f1": 0.6666666666666666,
+     "support": 431
+    },
+    "recon_os_scan": {
+     "precision": 0.47465184880290867,
+     "recall": 0.8210513824611368,
+     "f1": 0.601547556946618,
+     "support": 8427
+    },
+    "recon_port_scan": {
+     "precision": 0.8171192849776555,
+     "recall": 0.3557052001496446,
+     "f1": 0.49564718761403326,
+     "support": 13365
+    },
+    "recon_vulnerability_scan": {
+     "precision": 0.5027662517289073,
+     "recall": 0.9725752508361204,
+     "f1": 0.6628675632550718,
+     "support": 1495
+    }
+   }
+  }
+ },
+ "info": {
+  "stage1": {
+   "trees": 134,
+   "train_rows": 222918,
+   "classes": 2,
+   "train_seconds": 3.0
+  },
+  "stage2": {
+   "trees": 135,
+   "train_rows": 481357,
+   "classes": 3,
+   "train_seconds": 4.5
+  },
+  "stage3_dos": {
+   "note": "single subtype, no model needed"
+  },
+  "stage3_mqtt": {
+   "trees": 73,
+   "train_rows": 202217,
+   "classes": 4,
+   "train_seconds": 2.7
+  },
+  "stage3_recon": {
+   "trees": 157,
+   "train_rows": 81507,
+   "classes": 3,
+   "train_seconds": 2.7
+  },
+  "single_stage": {
+   "trees": 111,
+   "train_rows": 405704,
+   "classes": 9,
+   "train_seconds": 9.7
+  },
+  "total_minutes": 1.45
+ },
+ "warnings": [],
+ "chained": {
+  "category_accuracy": 0.9987093527127423,
+  "category_macro_precision": 0.9820263436293595,
+  "category_macro_recall": 0.9964551030832802,
+  "category_macro_f1": 0.9889471991430211,
+  "category_weighted_f1": 0.9987246511767732,
+  "subtype_accuracy": 0.9766387121742164,
+  "subtype_macro_precision": 0.7528604534814002,
+  "subtype_macro_recall": 0.8808500862473104,
+  "subtype_macro_f1": 0.7818805721973121,
+  "subtype_weighted_f1": 0.9758865960135856,
+  "false_alarm_rate": 0.0023241400681747754,
+  "missed_attack_rate": 0.0009226214028863767,
+  "test_rows": 524543,
+  "category_classes": [
+   "benign",
+   "dos",
+   "mqtt",
+   "recon"
+  ],
+  "category_confusion": [
+   [
+    6439,
+    1,
+    13,
+    1
+   ],
+   [
+    106,
+    414633,
+    162,
+    5
+   ],
+   [
+    169,
+    6,
+    79715,
+    6
+   ],
+   [
+    203,
+    0,
+    5,
+    23079
+   ]
+  ],
+  "subtype_per_class": {
+   "benign": {
+    "precision": 0.9308948966314876,
+    "recall": 0.9976758599318252,
+    "f1": 0.9631291601226535,
+    "support": 6454
+   },
+   "dos_tcp_flood": {
+    "precision": 0.9999831178853945,
+    "recall": 0.9993420196381831,
+    "f1": 0.9996624659753648,
+    "support": 414906
+   },
+   "mqtt_ddos_publish_flood": {
+    "precision": 0.9685125175647387,
+    "recall": 0.9949329798202975,
+    "f1": 0.981544989537317,
+    "support": 33945
+   },
+   "mqtt_dos_connect_flood": {
+    "precision": 0.9993849658314351,
+    "recall": 0.9678792825784818,
+    "f1": 0.983379842876195,
+    "support": 45329
+   },
+   "mqtt_dos_publish_flood": {
+    "precision": 0.5972222222222222,
+    "recall": 0.900523560209424,
+    "f1": 0.7181628392484343,
+    "support": 191
+   },
+   "mqtt_malformed": {
+    "precision": 0.4892344497607656,
+    "recall": 0.9489559164733179,
+    "f1": 0.6456195737963694,
+    "support": 431
+   },
+   "recon_os_scan": {
+    "precision": 0.4738113311710717,
+    "recall": 0.8147620742850362,
+    "f1": 0.5991796840911074,
+    "support": 8427
+   },
+   "recon_port_scan": {
+    "precision": 0.8182767624020888,
+    "recall": 0.3517396184062851,
+    "f1": 0.4919937205651491,
+    "support": 13365
+   },
+   "recon_vulnerability_scan": {
+    "precision": 0.49842381786339757,
+    "recall": 0.9518394648829431,
+    "f1": 0.6542528735632184,
+    "support": 1495
+   }
+  }
+ },
+ "single_stage": {
+  "category_accuracy": 0.9989190590666542,
+  "category_macro_precision": 0.9895639546156364,
+  "category_macro_recall": 0.9968472138793285,
+  "category_macro_f1": 0.9931415102407093,
+  "category_weighted_f1": 0.9989231358796451,
+  "subtype_accuracy": 0.9764671342482885,
+  "subtype_macro_precision": 0.7490160721873488,
+  "subtype_macro_recall": 0.8870895966636091,
+  "subtype_macro_f1": 0.7769079440104084,
+  "subtype_weighted_f1": 0.9755562376193552,
+  "false_alarm_rate": 0.005113108149984506,
+  "missed_attack_rate": 0.00046710121233996477,
+  "test_rows": 524543
+ },
+ "checks": [
+  {
+   "check": "Chained predictions use only known subtypes",
+   "pass": true
+  },
+  {
+   "check": "Chained subtype always belongs to the chained category",
+   "pass": true
+  },
+  {
+   "check": "All metrics within [0, 1]",
+   "pass": true
+  },
+  {
+   "check": "Stage 3 test rows = attack rows without rare subtypes",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "datasense2025": {
+  "rows": 147328,
+  "clean_data_match": true,
+  "random_split_match": true,
+  "clusters": 1050,
+  "time_counts": {
+   "train": 102670,
+   "test": 29482,
+   "val": 14258,
+   "embargo": 918
+  },
+  "time_subtypes_missing_a_part": [],
+  "days": {
+   "benign": [
+    "2025-09-09"
+   ],
+   "attack": [
+    "2025-01-15",
+    "2025-01-16",
+    "2025-01-17",
+    "2025-01-20",
+    "2025-01-21",
+    "2025-01-23",
+    "2025-01-24",
+    "2025-01-25",
+    "2025-01-26",
+    "2025-01-27",
+    "2025-01-28",
+    "2025-02-04",
+    "2025-02-12",
+    "2025-02-13",
+    "2025-02-14",
+    "2025-02-25",
+    "2025-06-12"
+   ]
+  },
+  "days_shared_by_benign_and_attack": [],
+  "fold_devices": {
+   "0": [
+    "blurams-camera",
+    "mqtt-broker",
+    "myq-camera",
+    "plug-cameras-yi",
+    "plug-edge1",
+    "plug-motion",
+    "plug-vibration",
+    "wisenet-camera"
+   ],
+   "1": [
+    "edge1",
+    "flame-sensor",
+    "gas-sensor",
+    "geeni-camera",
+    "light-sensor",
+    "plug-all-sensors",
+    "plug-cameras-dekco-blurams",
+    "plug-flame"
+   ],
+   "2": [
+    "ap",
+    "motion-sensor",
+    "plug-all-rpb",
+    "sound-sensor",
+    "ultrasonic-sensor",
+    "weather-sensor",
+    "yi-camera"
+   ],
+   "3": [
+    "accelerometer-sensor",
+    "dekco-camera",
+    "plug-all-cameras",
+    "plug-mqtt",
+    "plug-proximity",
+    "proximity-collision-sensor",
+    "steam-sensor",
+    "vibration-sensor"
+   ],
+   "4": [
+    "plug-cameras-geeni",
+    "plug-rfid",
+    "rfid-sensor",
+    "router",
+    "soil-sensor",
+    "switch",
+    "water-sensor"
+   ]
+  },
+  "devices_per_category": {
+   "benign": 38,
+   "bruteforce": 5,
+   "ddos": 33,
+   "dos": 34,
+   "malware": 9,
+   "mitm": 26,
+   "recon": 38,
+   "web": 1
+  },
+  "subtypes_on_one_device": [
+   "ddos_connect-flood",
+   "ddos_mqtt-publish-flood",
+   "dos_connect-flood",
+   "dos_mqtt-publish-flood",
+   "web_backdoor-upload",
+   "web_command-injection",
+   "web_sql-injection",
+   "web_sql-injection-blind",
+   "web_xss"
+  ],
+  "fold_category_counts": {
+   "0": {
+    "benign": 13207,
+    "recon": 5022,
+    "dos": 3589,
+    "ddos": 2987,
+    "malware": 2970,
+    "mitm": 2961,
+    "bruteforce": 602
+   },
+   "1": {
+    "benign": 12806,
+    "recon": 5498,
+    "dos": 3225,
+    "ddos": 2994,
+    "malware": 2584,
+    "web": 2399,
+    "mitm": 775,
+    "bruteforce": 353
+   },
+   "2": {
+    "benign": 14013,
+    "recon": 6159,
+    "ddos": 3949,
+    "dos": 3910,
+    "mitm": 1003,
+    "malware": 951,
+    "bruteforce": 264
+   },
+   "3": {
+    "benign": 13125,
+    "recon": 5687,
+    "dos": 3565,
+    "ddos": 3278,
+    "mitm": 853,
+    "malware": 363
+   },
+   "4": {
+    "benign": 13729,
+    "recon": 5434,
+    "dos": 3381,
+    "ddos": 3377,
+    "mitm": 1753,
+    "malware": 322,
+    "bruteforce": 240
+   }
+  }
+ },
+ "iomt2024": {
+  "rows": 2622716,
+  "clean_data_match": true,
+  "random_split_match": true,
+  "clusters": 1726,
+  "time_counts": {
+   "train": 1790334,
+   "test": 545014,
+   "val": 221579,
+   "embargo": 65789
+  },
+  "time_subtypes_missing_a_part": [],
+  "days": {
+   "benign": [
+    "2023-09-13",
+    "2023-09-14"
+   ],
+   "attack": [
+    "2023-08-28",
+    "2023-08-29",
+    "2023-08-30",
+    "2023-09-07",
+    "2023-09-12"
+   ]
+  },
+  "days_shared_by_benign_and_attack": [],
+  "hosts": {
+   "benign": {
+    "rows": 32268,
+    "src_hosts": 232,
+    "dst_hosts": 148,
+    "top_src": [
+     "192.168.137.234",
+     0.0692
+    ],
+    "top_pair_share": 0.048
+   },
+   "dos_tcp_flood": {
+    "rows": 2074528,
+    "src_hosts": 73,
+    "dst_hosts": 103,
+    "top_src": [
+     "192.168.137.48",
+     0.999
+    ],
+    "top_pair_share": 0.2211
+   },
+   "mqtt_ddos_publish_flood": {
+    "rows": 169726,
+    "src_hosts": 30,
+    "dst_hosts": 25,
+    "top_src": [
+     "192.168.137.250",
+     0.7242
+    ],
+    "top_pair_share": 0.2361
+   },
+   "mqtt_dos_connect_flood": {
+    "rows": 226646,
+    "src_hosts": 28,
+    "dst_hosts": 20,
+    "top_src": [
+     "192.168.137.48",
+     0.8936
+    ],
+    "top_pair_share": 0.8936
+   },
+   "mqtt_dos_publish_flood": {
+    "rows": 953,
+    "src_hosts": 33,
+    "dst_hosts": 26,
+    "top_src": [
+     "192.168.137.48",
+     0.6558
+    ],
+    "top_pair_share": 0.6558
+   },
+   "mqtt_malformed": {
+    "rows": 2157,
+    "src_hosts": 31,
+    "dst_hosts": 30,
+    "top_src": [
+     "192.168.137.48",
+     0.8442
+    ],
+    "top_pair_share": 0.8442
+   },
+   "recon_os_scan": {
+    "rows": 42137,
+    "src_hosts": 31,
+    "dst_hosts": 42,
+    "top_src": [
+     "192.168.137.105",
+     0.229
+    ],
+    "top_pair_share": 0.2288
+   },
+   "recon_port_scan": {
+    "rows": 66827,
+    "src_hosts": 30,
+    "dst_hosts": 51,
+    "top_src": [
+     "192.168.137.250",
+     0.2457
+    ],
+    "top_pair_share": 0.2457
+   },
+   "recon_vulnerability_scan": {
+    "rows": 7474,
+    "src_hosts": 30,
+    "dst_hosts": 23,
+    "top_src": [
+     "192.168.137.140",
+     0.2638
+    ],
+    "top_pair_share": 0.2626
+   }
+  }
+ }
+}

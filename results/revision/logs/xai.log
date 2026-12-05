@@ -1,0 +1,90 @@
+datasense2025 {
+ "shap": {
+  "stage1": {
+   "pairs": 10,
+   "spearman_mean": 0.9500491108668914,
+   "spearman_min": 0.9221573402951198,
+   "top10_jaccard_mean": 0.6608391608391608,
+   "top10_jaccard_min": 0.5384615384615384
+  },
+  "stage2": {
+   "pairs": 10,
+   "spearman_mean": 0.9902723375304447,
+   "spearman_min": 0.9853821587431156,
+   "top10_jaccard_mean": 0.9272727272727274,
+   "top10_jaccard_min": 0.8181818181818182
+  }
+ },
+ "lime": {
+  "records": 60,
+  "repeats": 5,
+  "samples": 5000,
+  "seconds_per_explanation": 0.49287280162175495,
+  "local_fit_r2_median": 0.4236205647110833,
+  "top5_jaccard_between_repeats": 0.4589682539682539,
+  "top5_jaccard_with_shap": 0.33849206349206346,
+  "deletion_shap": 7.023821048935255,
+  "deletion_lime": 6.003409715071321,
+  "deletion_random": 0.7978857196634636
+ }
+}
+iomt2024 {
+ "shap": {
+  "stage1": {
+   "pairs": 10,
+   "spearman_mean": 0.9309629204651696,
+   "spearman_min": 0.9107951311335745,
+   "top10_jaccard_mean": 0.890909090909091,
+   "top10_jaccard_min": 0.8181818181818182
+  },
+  "stage2": {
+   "pairs": 10,
+   "spearman_mean": 0.9770355466130113,
+   "spearman_min": 0.9678739101274312,
+   "top10_jaccard_mean": 0.890909090909091,
+   "top10_jaccard_min": 0.8181818181818182
+  }
+ },
+ "lime": {
+  "records": 60,
+  "repeats": 5,
+  "samples": 5000,
+  "seconds_per_explanation": 0.4921548096338908,
+  "local_fit_r2_median": 0.16469668521975567,
+  "top5_jaccard_between_repeats": 0.6824074074074075,
+  "top5_jaccard_with_shap": 0.24574074074074076,
+  "deletion_shap": 6.7010734098653,
+  "deletion_lime": 5.651100345999002,
+  "deletion_random": 1.0653919621743264
+ }
+}
+ciciot2023 {
+ "shap": {
+  "stage1": {
+   "pairs": 3,
+   "spearman_mean": 0.9906825337303423,
+   "spearman_min": 0.9860214507882461,
+   "top10_jaccard_mean": 0.8787878787878789,
+   "top10_jaccard_min": 0.8181818181818182
+  },
+  "stage2": {
+   "pairs": 3,
+   "spearman_mean": 0.9973804846103471,
+   "spearman_min": 0.9962218528033853,
+   "top10_jaccard_mean": 1.0,
+   "top10_jaccard_min": 1.0
+  }
+ },
+ "lime": {
+  "records": 60,
+  "repeats": 5,
+  "samples": 5000,
+  "seconds_per_explanation": 0.3466956186294556,
+  "local_fit_r2_median": 0.02007803641172745,
+  "top5_jaccard_between_repeats": 0.4415939153439153,
+  "top5_jaccard_with_shap": 0.2006746031746032,
+  "deletion_shap": 6.037597999721766,
+  "deletion_lime": 6.3991989690313735,
+  "deletion_random": 2.419560827783619
+ }
+}

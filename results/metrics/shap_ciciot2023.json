@@ -1,0 +1,85 @@
+{
+ "dataset": "ciciot2023",
+ "stages": {
+  "1": {
+   "rows": 600,
+   "top": {
+    "rst_count": 3.10009,
+    "Variance": 1.18957,
+    "urg_count": 1.16341,
+    "Magnitue": 1.06754,
+    "flow_duration": 0.74774,
+    "Max": 0.69865,
+    "Header_Length": 0.50876,
+    "AVG": 0.48802,
+    "Tot sum": 0.47161,
+    "Tot size": 0.43843
+   },
+   "top1_share": 0.2487,
+   "top5_share": 0.5831
+  },
+  "2": {
+   "rows": 2100,
+   "top": {
+    "Variance": 1.33859,
+    "Tot sum": 0.81021,
+    "Magnitue": 0.68906,
+    "Header_Length": 0.55282,
+    "flow_duration": 0.50203,
+    "Tot size": 0.44407,
+    "Min": 0.43189,
+    "rst_count": 0.42452,
+    "Protocol Type": 0.39509,
+    "urg_count": 0.31814
+   },
+   "top1_share": 0.1644,
+   "top5_share": 0.4781
+  }
+ },
+ "local": {
+  "family": "ddos",
+  "subtype": "ddos-udp_flood",
+  "top": {
+   "UDP": [
+    1.0,
+    4.6678
+   ],
+   "Protocol Type": [
+    17.0,
+    1.1122
+   ],
+   "Magnitue": [
+    10.0,
+    0.9546
+   ],
+   "Tot size": [
+    50.0,
+    0.8852
+   ],
+   "Variance": [
+    0.0,
+    0.5763
+   ],
+   "Min": [
+    50.0,
+    0.4132
+   ],
+   "Rate": [
+    1502.390380859375,
+    0.4024
+   ],
+   "Header_Length": [
+    31646.0,
+    0.2929
+   ],
+   "ack_count": [
+    0.0,
+    -0.1525
+   ],
+   "Covariance": [
+    0.0,
+    -0.1509
+   ]
+  }
+ }
+}

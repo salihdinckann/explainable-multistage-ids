@@ -1,0 +1,10 @@
+Dataset,Model,Correct,Missed by Stage 1,Wrong category,Wrong subtype
+CIC-IoT-2023,XGBoost,85.30%,1.35%,11.84%,1.51%
+CIC-IoT-2023,KNN,79.66%,2.19%,15.50%,2.64%
+CIC-IoT-2023,1D-CNN,84.06%,1.87%,12.14%,1.93%
+IoMT CIC-BCCC 2024,XGBoost,97.64%,0.09%,0.04%,2.23%
+IoMT CIC-BCCC 2024,KNN,96.81%,0.41%,0.01%,2.77%
+IoMT CIC-BCCC 2024,1D-CNN,97.21%,0.25%,0.01%,2.53%
+DataSense CIC-IIoT 2025,XGBoost,71.48%,3.06%,1.84%,23.62%
+DataSense CIC-IIoT 2025,KNN,62.27%,7.79%,4.53%,25.41%
+DataSense CIC-IIoT 2025,1D-CNN,62.01%,4.67%,7.30%,26.03%

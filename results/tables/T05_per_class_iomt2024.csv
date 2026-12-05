@@ -1,0 +1,9 @@
+Subtype,Test rows,XGB P,XGB R,XGB F1,KNN F1,CNN F1,XGB chained F1
+dos tcp flood,"414,906",1.000,1.000,1.000,1.000,1.000,1.000
+mqtt ddos publish flood,"33,945",0.969,0.998,0.983,0.980,0.980,0.982
+mqtt dos connect flood,"45,329",1.000,0.968,0.984,0.982,0.979,0.983
+mqtt dos publish flood,191,0.774,0.932,0.846,0.804,0.699,0.718
+mqtt malformed,431,0.507,0.972,0.667,0.694,0.569,0.646
+recon os scan,"8,427",0.475,0.821,0.602,0.570,0.559,0.599
+recon port scan,"13,365",0.817,0.356,0.496,0.244,0.425,0.492
+recon vulnerability scan,"1,495",0.503,0.973,0.663,0.183,0.579,0.654

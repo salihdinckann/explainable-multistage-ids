@@ -1,0 +1,38 @@
+=== iomt2024_time_43
+  pool 399,132 | es 73,863 cal 73,858 sel 73,858 | test 545,014 | 9 classes
+    flat_class: {'trees': 41, 'train_rows': 399132, 'es_rows': 73863, 'classes': 9, 'seconds': 4.9}
+    stage1_class: {'trees': 61, 'train_rows': 399132, 'es_rows': 73863, 'classes': 2, 'seconds': 1.3}
+    stage2_class: {'trees': 70, 'train_rows': 376544, 'es_rows': 72788, 'classes': 3, 'seconds': 2.3}
+    flat_hier: {'trees': 46, 'train_rows': 399132, 'es_rows': 73863, 'classes': 9, 'seconds': 5.1}
+    stage1_hier: {'trees': 76, 'train_rows': 399132, 'es_rows': 73863, 'classes': 2, 'seconds': 1.4}
+    stage2_hier: {'trees': 78, 'train_rows': 376544, 'es_rows': 72788, 'classes': 3, 'seconds': 2.4}
+    stage3_dos: {'note': 'single class, no model'}
+    stage3_mqtt: {'trees': 74, 'train_rows': 202106, 'es_rows': 11699, 'classes': 4, 'seconds': 2.3}
+    stage3_recon: {'trees': 10, 'train_rows': 74438, 'es_rows': 3322, 'classes': 3, 'seconds': 0.7}
+    flat_cnn: {'epochs_run': 4, 'best_epoch': 1, 'train_rows': 399132, 'es_rows': 73863, 'classes': 9, 'seconds': 11.4}
+  [PASS] Early-stopping, calibration and selection rows are disjoint
+  [PASS] Every confusion matrix adds up to all test rows
+  [PASS] Every threshold reaches its target detection rate on the selection part
+  [PASS] Hard and soft routing share the same attack score
+  [PASS] All scores are finite
+  [PASS] No prediction uses a subtype that was not trained
+  flat_class     AUC 0.99967 | FAR at 99% det. 0.465% | sel threshold: missed 2.149% FAR 0.325% subF1 0.6578 catF1 0.8577
+  flat_hier      AUC 0.99964 | FAR at 99% det. 0.511% | sel threshold: missed 2.245% FAR 0.279% subF1 0.6554 catF1 0.8562
+  flat_cnn       AUC 0.99958 | FAR at 99% det. 0.992% | sel threshold: missed 1.555% FAR 0.744% subF1 0.6742 catF1 0.8846
+  hard_class     AUC 0.99985 | FAR at 99% det. 0.403% | sel threshold: missed 1.596% FAR 0.139% subF1 0.6539 catF1 0.8840
+  hard_hier      AUC 0.99978 | FAR at 99% det. 0.403% | sel threshold: missed 1.573% FAR 0.294% subF1 0.6546 catF1 0.8849
+  soft_raw       AUC 0.99978 | FAR at 99% det. 0.403% | sel threshold: missed 1.573% FAR 0.294% subF1 0.6548 catF1 0.8850
+  soft_cal       AUC 0.99978 | FAR at 99% det. 0.403% | sel threshold: missed 1.573% FAR 0.294% subF1 0.6550 catF1 0.8849
+  adaptive_flat  AUC 0.99968 | FAR at 99% det. 0.449% | sel threshold: missed 2.244% FAR 0.248% subF1 0.6557 catF1 0.8566 | referred 14.2%
+  random_flat    AUC 0.99973 | FAR at 99% det. 0.403% | sel threshold: missed 1.565% FAR 0.341% subF1 0.6554 catF1 0.8852 | referred 18.7%
+  full_flat      AUC 0.99974 | FAR at 99% det. 0.449% | sel threshold: missed 2.237% FAR 0.248% subF1 0.6561 catF1 0.8569 | referred 100.0%
+  adaptive_cnn   AUC 0.99975 | FAR at 99% det. 0.465% | sel threshold: missed 1.809% FAR 0.248% subF1 0.6630 catF1 0.8739 | referred 14.2%
+  random_cnn     AUC 0.99978 | FAR at 99% det. 0.403% | sel threshold: missed 1.605% FAR 0.294% subF1 0.6552 catF1 0.8833 | referred 18.7%
+  full_cnn       AUC 0.99980 | FAR at 99% det. 0.465% | sel threshold: missed 1.810% FAR 0.248% subF1 0.6634 catF1 0.8739 | referred 100.0%
+  default flat_class FAR 0.775% missed 0.388% subF1 0.6558
+  default hard_class FAR 0.852% missed 0.240% subF1 0.6847
+  default flat_hier  FAR 0.558% missed 0.762% subF1 0.6765
+  default hard_hier  FAR 0.945% missed 0.341% subF1 0.6859
+  calibration {"stage1": {"raw": {"ece": 0.004280413325605449, "brier": 0.002810494282352972}, "cal": {"ece": 0.000722178391251298, "brier": 0.0010546499058363395}}, "subtype_given_attack": {"raw": {"ece": 0.010962845349216186, "mean_confidence": 0.9764983121404204, "accuracy": 0.967673054070113}, "cal": {"ece": 0.010177451001803376, "mean_confidence": 0.9713514222832926, "accuracy": 0.9676711972667855}}}
+  0.91 min
+

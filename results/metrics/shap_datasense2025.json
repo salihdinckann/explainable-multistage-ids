@@ -1,0 +1,85 @@
+{
+ "dataset": "datasense2025",
+ "stages": {
+  "1": {
+   "rows": 600,
+   "top": {
+    "network_packet-size_min": 3.59425,
+    "network_time-delta_min": 1.88974,
+    "network_packets_all_count": 1.17586,
+    "network_packets_dst_count": 0.89547,
+    "network_ttl_std_deviation": 0.53903,
+    "network_ports_all_count": 0.32938,
+    "network_window-size_min": 0.29503,
+    "network_time-delta_avg": 0.27263,
+    "network_tcp-flags-rst_count": 0.26122,
+    "network_ip-length_min": 0.21715
+   },
+   "top1_share": 0.3054,
+   "top5_share": 0.6877
+  },
+  "2": {
+   "rows": 2092,
+   "top": {
+    "network_time-delta_min": 0.58535,
+    "network_ttl_min": 0.41672,
+    "network_packets_dst_count": 0.39326,
+    "network_packets_all_count": 0.38586,
+    "network_time-delta_avg": 0.33336,
+    "network_window-size_std_deviation": 0.25634,
+    "network_window-size_min": 0.22649,
+    "network_interval-packets": 0.21916,
+    "network_time-delta_std_deviation": 0.20355,
+    "network_ports_all_count": 0.16744
+   },
+   "top1_share": 0.0948,
+   "top5_share": 0.3425
+  }
+ },
+ "local": {
+  "family": "recon",
+  "subtype": "recon_os-scan",
+  "top": {
+   "network_mss_std_deviation": [
+    38.83888244628906,
+    2.1721
+   ],
+   "network_mss_min": [
+    536.0,
+    0.8058
+   ],
+   "network_packets_dst_count": [
+    1013.0,
+    0.631
+   ],
+   "network_tcp-flags-syn_count": [
+    1013.0,
+    0.2275
+   ],
+   "network_ports_dst_count": [
+    1006.0,
+    0.1914
+   ],
+   "network_interval-packets": [
+    0.39147672057151794,
+    0.1817
+   ],
+   "network_tcp-flags_std_deviation": [
+    8.985822677612305,
+    0.1717
+   ],
+   "network_tcp-flags-ack_count": [
+    1005.0,
+    -0.1599
+   ],
+   "network_ttl_avg": [
+    55.722991943359375,
+    -0.1371
+   ],
+   "network_time-delta_avg": [
+    8.861139212967828e-05,
+    0.1339
+   ]
+  }
+ }
+}

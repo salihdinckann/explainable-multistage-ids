@@ -1,0 +1,600 @@
+{
+ "title": "Explainable Multi-Stage Intrusion Detection: Method, Code and Results",
+ "subtitle": [
+  "Salih Dinçkan, Faruk Esendemir, Elinur Çekiç · Supervisor: Dr. Ali KARAH BASH",
+  "Hasan Kalyoncu University, Computer Engineering · Graduation Project"
+ ],
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "1. Project and datasets"
+  },
+  {
+   "type": "p",
+   "text": "Goal: a system that classifies attacks in IoT network traffic in three steps and explains its decisions. Each traffic record is asked 'benign or attack?', then 'which attack category?', and finally 'which subtype?'. Three model families (KNN, XGBoost, 1D-CNN) are compared on the same data split; the best model's decisions are explained with SHAP."
+  },
+  {
+   "type": "table",
+   "header": [
+    "Dataset",
+    "Raw rows",
+    "Clean rows",
+    "Removed",
+    "Features",
+    "Categories",
+    "Subtypes"
+   ],
+   "rows": [
+    [
+     "CIC-IoT-2023",
+     "46,686,579",
+     "27,840,570",
+     "40.4%",
+     "43",
+     "7",
+     "33"
+    ],
+    [
+     "IoMT CIC-BCCC 2024",
+     "3,385,313",
+     "2,622,716",
+     "22.5%",
+     "71",
+     "3",
+     "8"
+    ],
+    [
+     "DataSense CIC-IIoT 2025",
+     "227,191",
+     "147,328",
+     "35.2%",
+     "64",
+     "7",
+     "44"
+    ]
+   ],
+   "widths": [
+    2.4,
+    1.5,
+    1.5,
+    1,
+    1,
+    1,
+    1
+   ],
+   "size": 18
+  },
+  {
+   "type": "p",
+   "text": "Record type: in IoMT one row is one flow; in CIC-IoT-2023 and DataSense one row summarises a short time window. Most removed rows are exact duplicates; in addition, leaking columns that encode time or capture layout (IP, port, timestamp, and IAT, Number, Weight in CIC-IoT-2023) were dropped."
+  },
+  {
+   "type": "h1",
+   "text": "2. What does each code file do?"
+  },
+  {
+   "type": "table",
+   "header": [
+    "File",
+    "What it does",
+    "Output"
+   ],
+   "rows": [
+    [
+     "config.py",
+     "Folder paths, dataset list, fixed random seed (42).",
+     "–"
+    ],
+    [
+     "01_clean_datasense.py",
+     "Reads the raw DataSense CSVs; removes empty windows, duplicates and constant columns.",
+     "data/processed, cleaning report"
+    ],
+    [
+     "02_clean_iomt.py",
+     "Reads the IoMT files; removes negative timings, mislabelled non-TCP flows and duplicates.",
+     "data/processed, cleaning report"
+    ],
+    [
+     "03_clean_ciciot.py",
+     "Processes 169 part files one by one (46.7 M rows do not fit in RAM); hashes rows to find duplicates across all files; drops the IAT/Number/Weight leak.",
+     "data/processed/ciciot2023, cleaning report"
+    ],
+    [
+     "04_preprocess.py",
+     "70/10/20 stratified split, balanced training sets per stage, scaler (fitted on train only) and consistency checks.",
+     "data/splits/<dataset>, meta.json"
+    ],
+    [
+     "05_export_csv.py",
+     "Exports the cleaned data as full CSV files.",
+     "data/csv"
+    ],
+    [
+     "06_train_models.py",
+     "Trains, validates and tests one model family (xgboost / knn / cnn) at every stage; computes all metrics and runs the checks.",
+     "results/metrics/*.json, results/models, results/predictions"
+    ],
+    [
+     "07_shap_xgboost.py",
+     "Computes SHAP values for the XGBoost models and draws the explanation plots.",
+     "results/figures/shap, shap_*.json"
+    ],
+    [
+     "08_results_report.py",
+     "Builds the comparison figures and Results_Report.pdf from the metric files.",
+     "results/figures/report, docs/Results_Report.pdf"
+    ],
+    [
+     "09_presentation_guide.py",
+     "Builds this document.",
+     "docs/Sunum_Rehberi_TR.pdf, Project_Overview_EN.pdf"
+    ],
+    [
+     "10_demo.py",
+     "Live demo: sends random test records through the saved XGBoost models; prints the decision path, confidence, correct/wrong and the SHAP reasons.",
+     "screen"
+    ],
+    [
+     "figures/multistage_flowchart.py",
+     "Draws the flowchart in Figure 1.",
+     "results/figures/multistage_flowchart.png"
+    ],
+    [
+     "report_utils.py",
+     "Helper table/text functions for the cleaning reports.",
+     "–"
+    ]
+   ],
+   "widths": [
+    2.2,
+    5,
+    2.6
+   ],
+   "size": 17
+  },
+  {
+   "type": "p",
+   "text": "Run order: 01 → 02 → 03 → 04 → 06 (once per model) → 07 → 08; 10 is the live demo. Each step reads the previous step's files, so every result can be reproduced from scratch."
+  },
+  {
+   "type": "h1",
+   "text": "3. Data preparation steps"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Leak check:** columns that 'give away' the class on their own were removed. Example: in CIC-IoT-2023 the IAT column matched each attack to its capture time; alone it separated 34 classes better than all real features. That is a leak: the model would learn the recording time, not the traffic.",
+    "**Duplicates:** identical rows were removed. If the same row is in both train and test, the model can memorise it and score too high; duplicates were therefore searched at float32 precision.",
+    "**70/10/20 split:** every subtype was split 70% train, 10% validation, 20% test (stratified). Largest deviation 0.25 points. Rows shared by train and test: 0.",
+    "**Balancing:** large classes were capped in training (e.g. at most 1 million per class in CIC-IoT-2023 Stage 1) and class weights were used. The test split was left untouched, with its real distribution.",
+    "**Scaling:** log(1+x) + standard scaling for KNN and CNN, learned from the training data only. XGBoost is tree-based and uses raw values.",
+    "**Validation and test:** the validation split was used only for early stopping and choosing k. The test split was used once, for the final scores."
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "4. How do the algorithms work?"
+  },
+  {
+   "type": "h2",
+   "text": "4.1 Multi-stage pipeline"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\multistage_flowchart.png",
+   "width": 380,
+   "ratio": 1.2284455632473255
+  },
+  {
+   "type": "caption",
+   "text": "Figure 1. Multi-stage detection pipeline."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Stage 1:** benign or attack (2 classes). If benign, the record stops here, no alarm.",
+    "**Stage 2:** attack category (CIC-IoT-2023: 7, IoMT: 3, DataSense: 7), e.g. DDoS, DoS, Recon.",
+    "**Stage 3:** one model per category; it only chooses among that category's subtypes (e.g. DDoS → SYN flood, UDP flood ...). A category with one subtype needs no model.",
+    "**Chained:** a test row goes through all three stages in order, as in real use; an error in an earlier stage carries forward. This score shows real performance.",
+    "**Single-stage (baseline):** the same model family predicts the subtype (benign included) in one step. Used to measure the benefit of the multi-stage design."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "4.2 Models"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**KNN (k-nearest neighbours):** labels a new record by looking at the k closest training records (majority vote). Euclidean distance; k ∈ {1,3,5,9} chosen on validation. Exact computation on the GPU. At most 20,000 reference rows per class.",
+    "**XGBoost:** a sequence of decision trees; each new tree tries to correct the errors of the previous ones (gradient boosting). Up to 1000 trees, depth 8, learning rate 0.1. Stops when validation error has not improved for 30 trees (early stopping).",
+    "**1D-CNN:** treats the feature vector as a 1-D signal. 3 convolution blocks (32-64-64 filters) learn patterns between neighbouring features, then a dense layer (128) gives the class. Adam, batch 1024, at most 20 epochs; stops when validation loss has not improved for 3 epochs and keeps the best epoch.",
+    "**SHAP:** splits one prediction into the contribution of each feature (Shapley values from game theory). Computed exactly for XGBoost with TreeSHAP. A positive value pushes the decision towards the class, a negative value pushes it away."
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "5. Where do the table values come from?"
+  },
+  {
+   "type": "p",
+   "text": "All scores are computed on the **test split** (20% of the data, rows never seen in training). 06_train_models.py runs the model on the test rows, compares predictions with the true labels and writes the results to results/metrics/<model>_<dataset>.json. 08_results_report.py builds tables and figures only from these JSON files; no number is typed by hand."
+  },
+  {
+   "type": "table",
+   "header": [
+    "Metric",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "Accuracy",
+     "Correct / all predictions. Misleading alone because large classes dominate."
+    ],
+    [
+     "Precision",
+     "Of the rows we called 'this class', how many really are."
+    ],
+    [
+     "Recall",
+     "Of the real rows of the class, how many we caught."
+    ],
+    [
+     "F1",
+     "Harmonic mean of precision and recall: 2·P·R/(P+R)."
+    ],
+    [
+     "Macro F1",
+     "Plain average of per-class F1; a small class counts as much as a big one. Our main metric."
+    ],
+    [
+     "Yanlış alarm / False alarm",
+     "Share of benign test rows flagged as attack."
+    ],
+    [
+     "Kaçırılan / Missed attack",
+     "Share of attack test rows passed as benign."
+    ],
+    [
+     "ROC-AUC",
+     "How well Stage 1 ranks attacks above benign rows (1 = perfect, 0.5 = random)."
+    ]
+   ],
+   "widths": [
+    2.2,
+    7.4
+   ],
+   "size": 18
+  },
+  {
+   "type": "p",
+   "text": "Example: XGBoost's Stage 1 macro F1 on CIC-IoT-2023 is 0.926. It was obtained by passing all 5,568,113 test rows through the Stage 1 model and averaging the F1 of the 'benign' and 'attack' classes. The 'Stage 2' and 'Stage 3' columns assume the earlier stage was right (each stage on its own); the 'Chained' column gives the end-to-end result with all errors included."
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "6. Results"
+  },
+  {
+   "type": "h2",
+   "text": "CIC-IoT-2023 (5,568,113 test rows)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Stage 1",
+    "Stage 2",
+    "Stage 3",
+    "Chained subtype",
+    "Single-stage",
+    "False alarms (multi)",
+    "False alarms (single)",
+    "Missed (multi)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.926",
+     "0.722",
+     "0.838",
+     "0.672",
+     "0.683",
+     "0.16%",
+     "21.47%",
+     "1.35%"
+    ],
+    [
+     "KNN",
+     "0.886",
+     "0.625",
+     "0.777",
+     "0.556",
+     "0.608",
+     "1.42%",
+     "27.80%",
+     "2.19%"
+    ],
+    [
+     "1D-CNN",
+     "0.902",
+     "0.638",
+     "0.799",
+     "0.595",
+     "0.617",
+     "0.11%",
+     "27.13%",
+     "1.87%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "IoMT CIC-BCCC 2024 (524,543 test rows)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Stage 1",
+    "Stage 2",
+    "Stage 3",
+    "Chained subtype",
+    "Single-stage",
+    "False alarms (multi)",
+    "False alarms (single)",
+    "Missed (multi)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.981",
+     "0.999",
+     "0.780",
+     "0.782",
+     "0.777",
+     "0.23%",
+     "0.51%",
+     "0.09%"
+    ],
+    [
+     "KNN",
+     "0.927",
+     "0.997",
+     "0.682",
+     "0.659",
+     "0.691",
+     "0.59%",
+     "1.07%",
+     "0.41%"
+    ],
+    [
+     "1D-CNN",
+     "0.952",
+     "0.998",
+     "0.724",
+     "0.749",
+     "0.714",
+     "0.46%",
+     "1.91%",
+     "0.25%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "DataSense CIC-IIoT 2025 (29,465 test rows)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Stage 1",
+    "Stage 2",
+    "Stage 3",
+    "Chained subtype",
+    "Single-stage",
+    "False alarms (multi)",
+    "False alarms (single)",
+    "Missed (multi)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.982",
+     "0.963",
+     "0.824",
+     "0.811",
+     "0.762",
+     "0.28%",
+     "12.70%",
+     "3.06%"
+    ],
+    [
+     "KNN",
+     "0.948",
+     "0.875",
+     "0.775",
+     "0.724",
+     "0.724",
+     "2.01%",
+     "2.18%",
+     "7.79%"
+    ],
+    [
+     "1D-CNN",
+     "0.973",
+     "0.883",
+     "0.754",
+     "0.711",
+     "0.679",
+     "0.22%",
+     "23.74%",
+     "4.67%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "note",
+   "text": "All F1 values are macro averages. 'multi' = chained multi-stage, 'single' = single-stage model."
+  },
+  {
+   "type": "h2",
+   "text": "Interpretation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**XGBoost is the best model on every dataset** (chained subtype F1: CIC-IoT-2023 0.672, IoMT CIC-BCCC 2024 0.782, DataSense CIC-IIoT 2025 0.811). Consistent with the literature: tree ensembles are strong on tabular data.",
+    "**Detection is easy, the subtype is hard:** Stage 1 scores 0.89–0.98; chained subtype scores 0.56–0.81.",
+    "**Main result – false alarms:** the multi-stage design sharply reduces false alarms on benign traffic (XGBoost, single → multi: CIC-IoT-2023 21.47% → 0.16%; IoMT CIC-BCCC 2024 0.51% → 0.23%; DataSense CIC-IIoT 2025 12.70% → 0.28%). In a real network, false alarms are the main burden on the security team.",
+    "**The price:** the missed-attack rate rises slightly (e.g. DataSense XGBoost 1.21% → 3.06%). This is a trade-off and is shown openly in the report.",
+    "**Subtype F1:** multi-stage is clearly better on DataSense and IoMT/CNN; on CIC-IoT-2023 single-stage is slightly ahead because the DDoS/DoS confusion in Stage 2 carries into Stage 3."
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "7. What do the figures show?"
+  },
+  {
+   "type": "h2",
+   "text": "Figure 2 – Macro F1 per stage"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\model_comparison.png",
+   "width": 560,
+   "ratio": 0.3
+  },
+  {
+   "type": "p",
+   "text": "Four scores of the three models side by side for each dataset: Stage 1, Stage 2, Stage 3 and chained. Higher is better. Message: scores fall towards the right (finer classification); blue (XGBoost) is highest almost everywhere."
+  },
+  {
+   "type": "h2",
+   "text": "Figure 3 – Multi-stage vs single-stage"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\multi_vs_single.png",
+   "width": 560,
+   "ratio": 0.5076923076923077
+  },
+  {
+   "type": "p",
+   "text": "Top row: false-alarm rate (log axis, lower is better). Solid bar = multi-stage, hatched bar = single-stage. The much taller hatched bars show the single-stage model raising far more alarms on benign traffic. Bottom row: subtype macro F1 (higher is better)."
+  },
+  {
+   "type": "h2",
+   "text": "Confusion matrix (Stage 2)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\confusion_stage2_ciciot2023.png",
+   "width": 330,
+   "ratio": 0.8028785982478097
+  },
+  {
+   "type": "p",
+   "text": "Row = true category, column = prediction. Each row is normalised to 1; the diagonal is the share found correctly (recall). Off-diagonal cells show confusions: e.g. on CIC-IoT-2023, 12% of real DDoS rows are taken for DoS and 15% of real DoS rows for DDoS."
+  },
+  {
+   "type": "h2",
+   "text": "Subtype heat map (Stage 3)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\perclass_stage3_iomt2024.png",
+   "width": 330,
+   "ratio": 0.537525354969574
+  },
+  {
+   "type": "p",
+   "text": "Each row is a subtype, each column a model; the number is that subtype's F1. Red = weak, green = good; weakest at the top. Shows at a glance which attacks are hard to separate (e.g. port scan, OS scan)."
+  },
+  {
+   "type": "h2",
+   "text": "SHAP beeswarm (Stage 1)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\shap\\ciciot2023_stage1_beeswarm.png",
+   "width": 380,
+   "ratio": 0.7733333333333333
+  },
+  {
+   "type": "p",
+   "text": "Each dot is a test record. Horizontal position: the feature's contribution (right = towards attack, left = towards benign). Colour: the feature value (red high, blue low). Features are sorted by importance from top to bottom. E.g. when rst_count is high (red), dots sit on the left."
+  },
+  {
+   "type": "h2",
+   "text": "One alarm explained (local SHAP)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\shap\\ciciot2023_local.png",
+   "width": 380,
+   "ratio": 0.5726351351351351
+  },
+  {
+   "type": "p",
+   "text": "Shows why one record was labelled 'DDoS-UDP flood'. Blue bars push towards this subtype, red bars push away. The strongest reasons are UDP = 1 and Protocol Type = 17 (UDP): a sensible, defensible explanation."
+  },
+  {
+   "type": "h2",
+   "text": "CNN training curves"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\cnn_training.png",
+   "width": 560,
+   "ratio": 0.25593065693430656
+  },
+  {
+   "type": "p",
+   "text": "Validation macro F1 after each epoch. The star marks the kept model (lowest validation loss). Flat curves show the model stopped improving, i.e. early stopping worked as intended."
+  }
+ ]
+}

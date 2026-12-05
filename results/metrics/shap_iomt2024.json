@@ -1,0 +1,85 @@
+{
+ "dataset": "iomt2024",
+ "stages": {
+  "1": {
+   "rows": 600,
+   "top": {
+    "ACK Flag Count": 2.75372,
+    "Fwd IAT Min": 1.5987,
+    "PSH Flag Count": 1.38252,
+    "Flow Duration": 1.04733,
+    "FWD Init Win Bytes": 0.73352,
+    "Bwd Init Win Bytes": 0.68781,
+    "Flow IAT Min": 0.4654,
+    "Subflow Fwd Bytes": 0.31302,
+    "RST Flag Count": 0.29677,
+    "Total Length of Fwd Packet": 0.23597
+   },
+   "top1_share": 0.213,
+   "top5_share": 0.5814
+  },
+  "2": {
+   "rows": 900,
+   "top": {
+    "Flow IAT Min": 1.44817,
+    "Fwd IAT Min": 0.82297,
+    "Fwd Header Length": 0.76144,
+    "Bwd Init Win Bytes": 0.58535,
+    "FWD Init Win Bytes": 0.39757,
+    "ACK Flag Count": 0.29399,
+    "RST Flag Count": 0.26995,
+    "SYN Flag Count": 0.2504,
+    "Bwd Header Length": 0.15125,
+    "Packet Length Max": 0.14632
+   },
+   "top1_share": 0.2115,
+   "top5_share": 0.5865
+  }
+ },
+ "local": {
+  "family": "mqtt",
+  "subtype": "mqtt_dos_connect_flood",
+  "top": {
+   "Packet Length Max": [
+    16.0,
+    1.4206
+   ],
+   "Packet Length Mean": [
+    2.2857143878936768,
+    0.9826
+   ],
+   "Flow IAT Std": [
+    294433.8659142321,
+    0.5305
+   ],
+   "Packet Length Std": [
+    6.047431468963623,
+    0.4756
+   ],
+   "SYN Flag Count": [
+    2.0,
+    0.2236
+   ],
+   "Average Packet Size": [
+    2.6666667461395264,
+    0.2141
+   ],
+   "Fwd Packet Length Max": [
+    16.0,
+    0.1915
+   ],
+   "Fwd Packet Length Mean": [
+    3.200000047683716,
+    0.1357
+   ],
+   "FWD Init Win Bytes": [
+    64240.0,
+    0.1159
+   ],
+   "Bwd Init Win Bytes": [
+    65160.0,
+    0.0856
+   ]
+  }
+ }
+}

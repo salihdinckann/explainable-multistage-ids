@@ -1,0 +1,10 @@
+is_attack,category,subtype,count
+1,dos,dos_tcp_flood,2074528
+1,mqtt,mqtt_dos_connect_flood,226646
+1,mqtt,mqtt_ddos_publish_flood,169726
+1,recon,recon_port_scan,66827
+1,recon,recon_os_scan,42137
+0,benign,benign,32268
+1,recon,recon_vulnerability_scan,7474
+1,mqtt,mqtt_malformed,2157
+1,mqtt,mqtt_dos_publish_flood,953

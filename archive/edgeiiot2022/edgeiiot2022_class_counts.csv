@@ -1,0 +1,14 @@
+is_attack,category,subtype,count
+0,benign,benign,268592
+1,ddos,ddos_tcp,29153
+1,malware,backdoor,22117
+1,information_gathering,vulnerability_scanner,19612
+1,ddos,ddos_http,14151
+1,information_gathering,port_scanning,9991
+1,malware,ransomware,8291
+1,injection,sql_injection,1633
+1,injection,uploading,274
+1,injection,xss,226
+1,malware,password,65
+1,information_gathering,fingerprinting,5
+1,ddos,ddos_icmp,3

@@ -1,0 +1,73 @@
+Dataset,Model,Model part,Train rows,Classes,Chosen setting,Seconds
+CIC-IoT-2023,XGBoost,Stage 1,"1,769,466",2,488 trees,10
+CIC-IoT-2023,XGBoost,Stage 2,"2,114,518",7,538 trees,73
+CIC-IoT-2023,XGBoost,S3 ddos,"1,037,967",12,193 trees,26
+CIC-IoT-2023,XGBoost,S3 dos,"350,639",4,128 trees,4
+CIC-IoT-2023,XGBoost,S3 mirai,"298,788",3,236 trees,6
+CIC-IoT-2023,XGBoost,S3 recon,"247,624",5,111 trees,5
+CIC-IoT-2023,XGBoost,S3 spoofing,"200,459",2,968 trees,7
+CIC-IoT-2023,XGBoost,S3 web,"17,379",6,130 trees,5
+CIC-IoT-2023,XGBoost,single_Stage ,"2,260,694",34,351 trees,328
+CIC-IoT-2023,KNN,Stage 1,"1,769,466",2,k = 1,4
+CIC-IoT-2023,KNN,Stage 2,"2,114,518",7,k = 9,7
+CIC-IoT-2023,KNN,S3 ddos,"1,037,967",12,k = 1,8
+CIC-IoT-2023,KNN,S3 dos,"350,639",4,k = 1,3
+CIC-IoT-2023,KNN,S3 mirai,"298,788",3,k = 3,1
+CIC-IoT-2023,KNN,S3 recon,"247,624",5,k = 9,0
+CIC-IoT-2023,KNN,S3 spoofing,"200,459",2,k = 9,0
+CIC-IoT-2023,KNN,S3 web,"17,379",6,k = 1,0
+CIC-IoT-2023,KNN,single_Stage ,"2,260,694",34,k = 9,19
+CIC-IoT-2023,1D-CNN,Stage 1,"1,769,466",2,epoch 1 of 4,35
+CIC-IoT-2023,1D-CNN,Stage 2,"2,114,518",7,epoch 4 of 7,68
+CIC-IoT-2023,1D-CNN,S3 ddos,"1,037,967",12,epoch 9 of 12,56
+CIC-IoT-2023,1D-CNN,S3 dos,"350,639",4,epoch 8 of 11,18
+CIC-IoT-2023,1D-CNN,S3 mirai,"298,788",3,epoch 4 of 7,9
+CIC-IoT-2023,1D-CNN,S3 recon,"247,624",5,epoch 7 of 10,11
+CIC-IoT-2023,1D-CNN,S3 spoofing,"200,459",2,epoch 17 of 20,18
+CIC-IoT-2023,1D-CNN,S3 web,"17,379",6,epoch 19 of 20,2
+CIC-IoT-2023,1D-CNN,single_Stage ,"2,260,694",34,epoch 11 of 14,141
+IoMT CIC-BCCC 2024,XGBoost,Stage 1,"222,918",2,134 trees,3
+IoMT CIC-BCCC 2024,XGBoost,Stage 2,"481,357",3,135 trees,4
+IoMT CIC-BCCC 2024,XGBoost,S3 mqtt,"202,217",4,73 trees,3
+IoMT CIC-BCCC 2024,XGBoost,S3 recon,"81,507",3,157 trees,3
+IoMT CIC-BCCC 2024,XGBoost,single_Stage ,"405,704",9,111 trees,10
+IoMT CIC-BCCC 2024,KNN,Stage 1,"222,918",2,k = 9,3
+IoMT CIC-BCCC 2024,KNN,Stage 2,"481,357",3,k = 1,2
+IoMT CIC-BCCC 2024,KNN,S3 mqtt,"202,217",4,k = 1,2
+IoMT CIC-BCCC 2024,KNN,S3 recon,"81,507",3,k = 9,0
+IoMT CIC-BCCC 2024,KNN,single_Stage ,"405,704",9,k = 9,6
+IoMT CIC-BCCC 2024,1D-CNN,Stage 1,"222,918",2,epoch 10 of 13,24
+IoMT CIC-BCCC 2024,1D-CNN,Stage 2,"481,357",3,epoch 12 of 15,48
+IoMT CIC-BCCC 2024,1D-CNN,S3 mqtt,"202,217",4,epoch 9 of 12,15
+IoMT CIC-BCCC 2024,1D-CNN,S3 recon,"81,507",3,epoch 5 of 8,4
+IoMT CIC-BCCC 2024,1D-CNN,single_Stage ,"405,704",9,epoch 9 of 12,34
+DataSense CIC-IIoT 2025,XGBoost,Stage 1,"103,131",2,133 trees,2
+DataSense CIC-IIoT 2025,XGBoost,Stage 2,"56,315",7,159 trees,5
+DataSense CIC-IIoT 2025,XGBoost,S3 bruteforce,"1,021",2,56 trees,0
+DataSense CIC-IIoT 2025,XGBoost,S3 ddos,"11,524",12,69 trees,3
+DataSense CIC-IIoT 2025,XGBoost,S3 dos,"12,284",12,80 trees,3
+DataSense CIC-IIoT 2025,XGBoost,S3 malware,"5,033",2,90 trees,0
+DataSense CIC-IIoT 2025,XGBoost,S3 mitm,"5,142",3,63 trees,1
+DataSense CIC-IIoT 2025,XGBoost,S3 recon,"19,460",9,113 trees,5
+DataSense CIC-IIoT 2025,XGBoost,S3 web,"1,616",4,77 trees,0
+DataSense CIC-IIoT 2025,XGBoost,single_Stage ,"102,896",45,88 trees,19
+DataSense CIC-IIoT 2025,KNN,Stage 1,"103,131",2,k = 5,2
+DataSense CIC-IIoT 2025,KNN,Stage 2,"56,315",7,k = 5,0
+DataSense CIC-IIoT 2025,KNN,S3 bruteforce,"1,021",2,k = 5,0
+DataSense CIC-IIoT 2025,KNN,S3 ddos,"11,524",12,k = 1,0
+DataSense CIC-IIoT 2025,KNN,S3 dos,"12,284",12,k = 1,0
+DataSense CIC-IIoT 2025,KNN,S3 malware,"5,033",2,k = 3,0
+DataSense CIC-IIoT 2025,KNN,S3 mitm,"5,142",3,k = 3,0
+DataSense CIC-IIoT 2025,KNN,S3 recon,"19,460",9,k = 9,0
+DataSense CIC-IIoT 2025,KNN,S3 web,"1,616",4,k = 3,0
+DataSense CIC-IIoT 2025,KNN,single_Stage ,"102,896",45,k = 5,1
+DataSense CIC-IIoT 2025,1D-CNN,Stage 1,"103,131",2,epoch 20 of 20,14
+DataSense CIC-IIoT 2025,1D-CNN,Stage 2,"56,315",7,epoch 20 of 20,6
+DataSense CIC-IIoT 2025,1D-CNN,S3 bruteforce,"1,021",2,epoch 20 of 20,0
+DataSense CIC-IIoT 2025,1D-CNN,S3 ddos,"11,524",12,epoch 17 of 20,1
+DataSense CIC-IIoT 2025,1D-CNN,S3 dos,"12,284",12,epoch 10 of 13,1
+DataSense CIC-IIoT 2025,1D-CNN,S3 malware,"5,033",2,epoch 13 of 16,0
+DataSense CIC-IIoT 2025,1D-CNN,S3 mitm,"5,142",3,epoch 13 of 16,0
+DataSense CIC-IIoT 2025,1D-CNN,S3 recon,"19,460",9,epoch 9 of 12,1
+DataSense CIC-IIoT 2025,1D-CNN,S3 web,"1,616",4,epoch 20 of 20,0
+DataSense CIC-IIoT 2025,1D-CNN,single_Stage ,"102,896",45,epoch 20 of 20,11

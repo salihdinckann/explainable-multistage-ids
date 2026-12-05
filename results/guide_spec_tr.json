@@ -1,0 +1,885 @@
+{
+ "title": "Sunum Rehberi: Açıklanabilir Çok Aşamalı Saldırı Tespiti",
+ "subtitle": [
+  "Salih Dinçkan, Faruk Esendemir, Elinur Çekiç · Danışman: Dr. Ali KARAH BASH",
+  "Hasan Kalyoncu University · Kod, yöntem, sonuçlar ve grafiklerin açıklaması"
+ ],
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "0. Bu belge nasıl kullanılır?"
+  },
+  {
+   "type": "p",
+   "text": "Bu Türkçe belge senin çalışma notun; hocaya **Project_Overview_EN.pdf** sunulacak. İki belgede bölüm numaraları aynı (1–7). Her bölümün başındaki mavi başlıklı kutu, o bölümü sunarken neyi göstereceğini, neyi vurgulayacağını ve İngilizce söyleyebileceğin hazır cümleleri içerir. Bölüm 8'deki soru-cevaplar yalnız bu Türkçe belgede var; her cevabın İngilizcesi de altında."
+  },
+  {
+   "type": "h2",
+   "text": "Önerilen sunum akışı (~10 dakika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**1 dk – Problem:** IoT ağlarında saldırıyı yakalamak yetmez; türünü bilmek ve kararın nedenini açıklamak gerekir.",
+    "**2 dk – Veri:** 3 güncel veri seti, temizlik (sızıntı, yanlış etiket, kopya satır), 70/10/20 bölme.",
+    "**2 dk – Yöntem:** 3 aşamalı yapı (Şekil 1) ve 3 model (KNN, XGBoost, 1D-CNN).",
+    "**3 dk – Sonuçlar:** sonuç tabloları, çok aşamalı ve tek aşamalı karşılaştırma (yanlış alarm düşüşü).",
+    "**1 dk – Açıklanabilirlik:** SHAP grafikleri; model hangi özelliğe bakarak karar veriyor.",
+    "**1 dk – Sonraki adımlar:** LIME, tez yazımı, makale."
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "1. Proje ve veri setleri"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Veri seti tablosu."
+    ],
+    [
+     "**Vurgula:** Üç güncel veri seti (2023, 2024, 2025). Temizlikte satırların %22–40'ı silindi; bu bir kayıp değil, sonuçların şişirilmediğinin kanıtı."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “We used three recent IoT datasets. After cleaning, 22 to 40 percent of the rows were removed, mostly exact duplicates, so our test scores are not inflated.”"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Amaç: IoT ağ trafiğinde saldırıları üç adımda sınıflandıran ve kararlarını açıklayan bir sistem kurmak. Her trafik kaydı önce 'normal mi saldırı mı', sonra 'hangi saldırı kategorisi', en sonda 'hangi alt tür' sorusuyla sınıflandırılır. Üç model ailesi (KNN, XGBoost, 1D-CNN) aynı veri bölmesi üzerinde karşılaştırılır; en iyi modelin kararları SHAP ile açıklanır."
+  },
+  {
+   "type": "table",
+   "header": [
+    "Veri seti",
+    "Ham satır",
+    "Temiz satır",
+    "Silinen",
+    "Özellik",
+    "Kategori",
+    "Alt tür"
+   ],
+   "rows": [
+    [
+     "CIC-IoT-2023",
+     "46,686,579",
+     "27,840,570",
+     "40.4%",
+     "43",
+     "7",
+     "33"
+    ],
+    [
+     "IoMT CIC-BCCC 2024",
+     "3,385,313",
+     "2,622,716",
+     "22.5%",
+     "71",
+     "3",
+     "8"
+    ],
+    [
+     "DataSense CIC-IIoT 2025",
+     "227,191",
+     "147,328",
+     "35.2%",
+     "64",
+     "7",
+     "44"
+    ]
+   ],
+   "widths": [
+    2.4,
+    1.5,
+    1.5,
+    1,
+    1,
+    1,
+    1
+   ],
+   "size": 18
+  },
+  {
+   "type": "p",
+   "text": "Kayıt türü: IoMT'de bir satır bir akıştır (flow); CIC-IoT-2023 ve DataSense'te bir satır kısa bir zaman penceresinin özetidir. Silinenlerin büyük kısmı birebir kopya satırlardır; ayrıca zamanı ya da yakalama düzenini kodlayan sızıntı kolonları (IP, port, zaman damgası, CIC-IoT-2023'te IAT, Number, Weight) çıkarıldı."
+  },
+  {
+   "type": "h1",
+   "text": "2. Kod dosyaları ne işe yarıyor?"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Kod tablosunu kısaca geç; tek tek okuma."
+    ],
+    [
+     "**Vurgula:** Akış 01'den 08'e sıralı, her adım tekrar üretilebilir. Rapordaki hiçbir rakam elle yazılmadı, hepsi kayıtlı sonuç dosyalarından otomatik üretildi."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “The code is a pipeline from script 01 to 08. Every number in the report is generated from the saved results; nothing is typed by hand.”"
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "header": [
+    "Dosya",
+    "Ne yapar",
+    "Çıktı"
+   ],
+   "rows": [
+    [
+     "config.py",
+     "Klasör yolları, veri seti listesi, sabit rastgelelik tohumu (42).",
+     "–"
+    ],
+    [
+     "01_clean_datasense.py",
+     "DataSense ham CSV'lerini okur; boş pencereleri, kopyaları, sabit kolonları siler.",
+     "data/processed, temizlik raporu"
+    ],
+    [
+     "02_clean_iomt.py",
+     "IoMT dosyalarını okur; negatif süreleri, yanlış etiketli TCP dışı akışları ve kopyaları siler.",
+     "data/processed, temizlik raporu"
+    ],
+    [
+     "03_clean_ciciot.py",
+     "169 parça dosyayı tek tek işler (46,7 M satır RAM'e sığmaz); satırları hash'leyip tüm dosyalar arasında kopyaları bulur; IAT/Number/Weight sızıntısını çıkarır.",
+     "data/processed/ciciot2023, temizlik raporu"
+    ],
+    [
+     "04_preprocess.py",
+     "70/10/20 tabakalı bölme, her aşama için dengeli eğitim setleri, ölçekleyici (yalnız eğitim verisinden) ve tutarlılık kontrolleri.",
+     "data/splits/<veri seti>, meta.json"
+    ],
+    [
+     "05_export_csv.py",
+     "Temizlenmiş veriyi tam CSV olarak dışa aktarır.",
+     "data/csv"
+    ],
+    [
+     "06_train_models.py",
+     "Bir model ailesini (xgboost / knn / cnn) tüm aşamalarda eğitir, doğrular, test eder; tüm metrikleri hesaplar ve kontrolleri çalıştırır.",
+     "results/metrics/*.json, results/models, results/predictions"
+    ],
+    [
+     "07_shap_xgboost.py",
+     "XGBoost modelleri için SHAP değerlerini hesaplar ve açıklama grafiklerini çizer.",
+     "results/figures/shap, shap_*.json"
+    ],
+    [
+     "08_results_report.py",
+     "Metrik dosyalarından karşılaştırma grafiklerini ve Results_Report.pdf'i üretir.",
+     "results/figures/report, docs/Results_Report.pdf"
+    ],
+    [
+     "09_presentation_guide.py",
+     "Bu belgeyi üretir.",
+     "docs/Sunum_Rehberi_TR.pdf, Project_Overview_EN.pdf"
+    ],
+    [
+     "10_demo.py",
+     "Canlı demo: test setinden rastgele kayıtları kayıtlı XGBoost modellerinden geçirir; karar yolunu, güveni, doğru/yanlış sonucunu ve SHAP nedenlerini yazar.",
+     "ekran"
+    ],
+    [
+     "figures/multistage_flowchart.py",
+     "Şekil 1'deki akış şemasını çizer.",
+     "results/figures/multistage_flowchart.png"
+    ],
+    [
+     "report_utils.py",
+     "Temizlik raporları için yardımcı tablo/metin fonksiyonları.",
+     "–"
+    ]
+   ],
+   "widths": [
+    2.2,
+    5,
+    2.6
+   ],
+   "size": 17
+  },
+  {
+   "type": "p",
+   "text": "Çalıştırma sırası: 01 → 02 → 03 → 04 → 06 (her model için) → 07 → 08; 10 demo içindir. Her adım bir öncekinin dosyalarını okur; böylece her sonuç baştan yeniden üretilebilir."
+  },
+  {
+   "type": "h1",
+   "text": "3. Veri hazırlama adımları"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Madde listesi."
+    ],
+    [
+     "**Vurgula:** En ilgi çekici kısım IAT sızıntısı örneği. Ayrıca 70/10/20 bölmenin hocanın isteğiyle yapıldığını ve eğitim ile test arasında ortak satır olmadığını söyle."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “In CIC-IoT-2023, the IAT column alone separated the classes better than all real features, because it encodes the capture time, so we removed it.” / “The split is 70/10/20 as you asked, stratified by subtype, and no row is shared between train and test.”"
+    ]
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Sızıntı kontrolü:** Tek başına sınıfı 'ele veren' kolonlar silindi. Örnek: CIC-IoT-2023'te IAT kolonu her saldırıyı yakalandığı zaman aralığıyla eşleştiriyordu; tek başına 34 sınıfı tüm gerçek özelliklerden daha iyi ayırıyordu. Bu bir sızıntıdır, model trafiği değil kayıt zamanını öğrenirdi.",
+    "**Kopya satırlar:** Birebir aynı satırlar silindi. Aynı satır hem eğitimde hem testte olursa model ezberleyip yüksek skor alır; bu yüzden kopyalar float32 hassasiyetinde aranıp temizlendi.",
+    "**70/10/20 bölme:** Her alt tür kendi içinde %70 eğitim, %10 doğrulama, %20 test olarak bölündü (tabakalı). Sapma en fazla 0,25 puan. Eğitim ile test arasında ortak satır sayısı: 0.",
+    "**Dengeleme:** Büyük sınıflar eğitimde üst sınırla kırpıldı (örn. CIC-IoT-2023 Aşama 1'de sınıf başına en fazla 1 milyon) ve sınıf ağırlıkları kullanıldı. Test seti dokunulmadan gerçek dağılımıyla kaldı.",
+    "**Ölçekleme:** KNN ve CNN için log(1+x) + standart ölçekleme, yalnız eğitim verisinden öğrenildi. XGBoost ağaç tabanlı olduğu için ham değerleri kullanır.",
+    "**Doğrulama ve test:** Doğrulama seti yalnız erken durdurma ve k seçimi için kullanıldı. Test seti yalnız bir kez, son skorlar için kullanıldı."
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "4. Algoritmalar nasıl çalışıyor?"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Şekil 1 (akış şeması). Parmağınla aşamaları takip ederek anlat."
+    ],
+    [
+     "**Vurgula:** Aşama 3'ün hiyerarşik olması bizim tasarım kararımız. 'Zincir' skoru gerçekçi skor, çünkü önceki aşamanın hatası sonrakine taşınıyor. Modelleri birer cümleyle anlat, matematiğe girme."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “Stage 3 is hierarchical: there is one model per attack category, so it only chooses among the subtypes of the predicted category.” / “The chained score is the realistic one, because errors from earlier stages carry forward.”"
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "4.1 Çok aşamalı yapı"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\multistage_flowchart.png",
+   "width": 380,
+   "ratio": 1.2284455632473255
+  },
+  {
+   "type": "caption",
+   "text": "Şekil 1. Çok aşamalı tespit akışı."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Aşama 1:** normal mi saldırı mı (2 sınıf). Normal ise kayıt burada biter, alarm yok.",
+    "**Aşama 2:** saldırının kategorisi (CIC-IoT-2023: 7, IoMT: 3, DataSense: 7), örn. DDoS, DoS, Recon.",
+    "**Aşama 3:** her kategori için ayrı bir model; yalnız o kategorinin alt türleri arasında seçim yapar (örn. DDoS → SYN flood, UDP flood ...). Tek alt türü olan kategoride model gerekmez.",
+    "**Zincir (chained):** test satırı gerçek hayattaki gibi üç aşamadan sırayla geçer; önceki aşamanın hatası sonrakine taşınır. Gerçek performansı bu skor gösterir.",
+    "**Tek aşamalı (karşılaştırma):** aynı model ailesi tek adımda doğrudan alt türü (normal dahil) tahmin eder. Çok aşamalı yapının faydasını ölçmek için kullanılır."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "4.2 Modeller"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**KNN (k-en yakın komşu):** yeni bir kaydı, eğitim verisindeki en yakın k kayda bakarak etiketler (çoğunluk oyu). Mesafe Öklid; k ∈ {1,3,5,9} doğrulama setinde seçildi. Hesap GPU'da tam (yaklaşık değil) yapılır. Her sınıftan en fazla 20.000 örnek referans olarak tutulur.",
+    "**XGBoost:** art arda eklenen karar ağaçlarından oluşur; her yeni ağaç önceki ağaçların hatasını düzeltmeye çalışır (gradient boosting). En fazla 1000 ağaç, derinlik 8, öğrenme oranı 0,1. Doğrulama hatası 30 ağaç boyunca iyileşmezse durur (erken durdurma).",
+    "**1D-CNN:** özellik vektörünü tek boyutlu bir sinyal gibi işler. 3 evrişim bloğu (32-64-64 filtre) komşu özellikler arasındaki desenleri öğrenir, ardından tam bağlı katman (128) sınıfı verir. Adam, batch 1024, en fazla 20 epoch; doğrulama kaybı 3 epoch iyileşmezse durur ve en iyi epoch saklanır.",
+    "**SHAP:** bir tahmini, her özelliğin katkısına ayırır (oyun teorisindeki Shapley değerleri). XGBoost için 'TreeSHAP' ile tam olarak hesaplandı. Pozitif değer kararı o sınıfa doğru iter, negatif değer uzaklaştırır."
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "5. Tablodaki değerler nereden geliyor?"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Metrik tablosu."
+    ],
+    [
+     "**Vurgula:** Neden macro F1 kullandığımızı açıkla. Tüm skorların eğitimde hiç görülmeyen test setinden geldiğini söyle."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “We report macro F1 because the classes are highly imbalanced; accuracy would hide failures on the small classes. All scores come from the test split, which the models never saw during training.”"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bütün skorlar **test setinden** (verinin %20'si, eğitimde hiç görülmeyen satırlar) hesaplanır. 06_train_models.py modeli test satırları üzerinde çalıştırır, tahminleri gerçek etiketlerle karşılaştırır ve sonuçları results/metrics/<model>_<veri seti>.json dosyasına yazar. 08_results_report.py tabloları ve grafikleri yalnız bu JSON dosyalarından üretir; elle girilmiş rakam yoktur."
+  },
+  {
+   "type": "table",
+   "header": [
+    "Metrik",
+    "Anlamı"
+   ],
+   "rows": [
+    [
+     "Accuracy",
+     "Doğru tahmin / tüm tahmin. Büyük sınıflar baskın olduğu için tek başına yanıltıcıdır."
+    ],
+    [
+     "Precision",
+     "'Bu sınıf' dediklerimizin ne kadarı gerçekten o sınıf."
+    ],
+    [
+     "Recall",
+     "O sınıfın gerçek örneklerinin ne kadarını yakaladık."
+    ],
+    [
+     "F1",
+     "Precision ve recall'un harmonik ortalaması: 2·P·R/(P+R)."
+    ],
+    [
+     "Macro F1",
+     "Her sınıfın F1'inin düz ortalaması; küçük sınıf da büyük sınıf kadar sayılır. Ana metriğimiz budur."
+    ],
+    [
+     "Yanlış alarm / False alarm",
+     "Normal test kayıtlarından yanlışlıkla 'saldırı' olarak işaretlenenlerin oranı."
+    ],
+    [
+     "Kaçırılan / Missed attack",
+     "Saldırı test kayıtlarından yanlışlıkla 'normal' geçirilenlerin oranı."
+    ],
+    [
+     "ROC-AUC",
+     "Aşama 1'de modelin saldırıyı normalden ne kadar iyi sıraladığı (1 = kusursuz, 0,5 = rastgele)."
+    ]
+   ],
+   "widths": [
+    2.2,
+    7.4
+   ],
+   "size": 18
+  },
+  {
+   "type": "p",
+   "text": "Örnek: CIC-IoT-2023'te XGBoost'un Aşama 1 macro F1'i 0.926. Bu, test setindeki 5,568,113 satırın hepsi Aşama 1 modelinden geçirilip 'normal' ve 'saldırı' sınıflarının F1 değerlerinin ortalaması alınarak bulundu. 'Aşama 2' ve 'Aşama 3' sütunları önceki aşamanın doğru olduğunu varsayar (her aşamanın kendi başarısı); 'Zincir' sütunu ise tüm hatalar dahil uçtan uca sonucu verir."
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "6. Sonuçlar"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Üç sonuç tablosu. En çok zamanı bu bölüme ayır."
+    ],
+    [
+     "**Vurgula:** (1) XGBoost her veri setinde en iyi. (2) Ana katkımız: yanlış alarm düşüşü (CIC-IoT-2023'te 21.47% → 0.16%). (3) Bedelini dürüstçe söyle: kaçırılan saldırı biraz artıyor ve CIC-IoT-2023'te tek aşamalı model alt tür F1'de biraz önde. Dürüst olmak hocanın gözünde güven kazandırır."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “Our main finding is that the multi-stage design reduces false alarms on benign traffic from 21.47% to 0.16% on CIC-IoT-2023 with XGBoost.” / “The price is a small increase in missed attacks, and on CIC-IoT-2023 the single-stage model is slightly better in subtype F1. We report this openly as a trade-off.”"
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "CIC-IoT-2023 (5,568,113 test satırı)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Aşama 1",
+    "Aşama 2",
+    "Aşama 3",
+    "Zincir alt tür",
+    "Tek aşamalı",
+    "Yanlış alarm (çok)",
+    "Yanlış alarm (tek)",
+    "Kaçırılan (çok)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.926",
+     "0.722",
+     "0.838",
+     "0.672",
+     "0.683",
+     "0.16%",
+     "21.47%",
+     "1.35%"
+    ],
+    [
+     "KNN",
+     "0.886",
+     "0.625",
+     "0.777",
+     "0.556",
+     "0.608",
+     "1.42%",
+     "27.80%",
+     "2.19%"
+    ],
+    [
+     "1D-CNN",
+     "0.902",
+     "0.638",
+     "0.799",
+     "0.595",
+     "0.617",
+     "0.11%",
+     "27.13%",
+     "1.87%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "IoMT CIC-BCCC 2024 (524,543 test satırı)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Aşama 1",
+    "Aşama 2",
+    "Aşama 3",
+    "Zincir alt tür",
+    "Tek aşamalı",
+    "Yanlış alarm (çok)",
+    "Yanlış alarm (tek)",
+    "Kaçırılan (çok)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.981",
+     "0.999",
+     "0.780",
+     "0.782",
+     "0.777",
+     "0.23%",
+     "0.51%",
+     "0.09%"
+    ],
+    [
+     "KNN",
+     "0.927",
+     "0.997",
+     "0.682",
+     "0.659",
+     "0.691",
+     "0.59%",
+     "1.07%",
+     "0.41%"
+    ],
+    [
+     "1D-CNN",
+     "0.952",
+     "0.998",
+     "0.724",
+     "0.749",
+     "0.714",
+     "0.46%",
+     "1.91%",
+     "0.25%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "DataSense CIC-IIoT 2025 (29,465 test satırı)"
+  },
+  {
+   "type": "table",
+   "size": 17,
+   "header": [
+    "Model",
+    "Aşama 1",
+    "Aşama 2",
+    "Aşama 3",
+    "Zincir alt tür",
+    "Tek aşamalı",
+    "Yanlış alarm (çok)",
+    "Yanlış alarm (tek)",
+    "Kaçırılan (çok)"
+   ],
+   "rows": [
+    [
+     "XGBoost",
+     "0.982",
+     "0.963",
+     "0.824",
+     "0.811",
+     "0.762",
+     "0.28%",
+     "12.70%",
+     "3.06%"
+    ],
+    [
+     "KNN",
+     "0.948",
+     "0.875",
+     "0.775",
+     "0.724",
+     "0.724",
+     "2.01%",
+     "2.18%",
+     "7.79%"
+    ],
+    [
+     "1D-CNN",
+     "0.973",
+     "0.883",
+     "0.754",
+     "0.711",
+     "0.679",
+     "0.22%",
+     "23.74%",
+     "4.67%"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.9,
+    0.9,
+    0.9,
+    1.1,
+    1.1,
+    1.2,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Tüm F1 değerleri macro ortalamadır. 'çok' = çok aşamalı zincir, 'tek' = tek aşamalı model."
+  },
+  {
+   "type": "h2",
+   "text": "Yorum"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**XGBoost her veri setinde en iyi model** (zincir alt tür F1: CIC-IoT-2023 0.672, IoMT CIC-BCCC 2024 0.782, DataSense CIC-IIoT 2025 0.811). Literatürle uyumlu: tablo verisinde ağaç topluluğu modelleri güçlüdür.",
+    "**Saldırı tespiti kolay, alt tür zor:** Aşama 1 skorları 0,89–0,98; zincir alt tür skorları 0,56–0,81.",
+    "**Ana sonuç – yanlış alarm:** Çok aşamalı yapı normal trafiğe verilen yanlış alarmı büyük ölçüde düşürüyor (XGBoost, tek → çok: CIC-IoT-2023 21.47% → 0.16%; IoMT CIC-BCCC 2024 0.51% → 0.23%; DataSense CIC-IIoT 2025 12.70% → 0.28%). Gerçek bir ağda yanlış alarm, güvenlik ekibinin en büyük yüküdür.",
+    "**Bedeli:** kaçırılan saldırı oranı biraz artıyor (örn. DataSense XGBoost %1,21 → %3,06). Bu bir ödünleşimdir ve raporda açıkça gösterilir.",
+    "**Alt tür F1:** çok aşamalı yapı DataSense'te ve IoMT/CNN'de açıkça daha iyi; CIC-IoT-2023'te tek aşamalı biraz önde, çünkü Aşama 2'deki DDoS/DoS karışması Aşama 3'e taşınıyor."
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "7. Grafikler ne anlatıyor?"
+  },
+  {
+   "type": "table",
+   "size": 18,
+   "header": [
+    "Sunumda bu bölümde"
+   ],
+   "widths": [
+    1
+   ],
+   "rows": [
+    [
+     "**Göster:** Önce Şekil 3 (en önemli grafik), sonra karmaşıklık matrisi, sonra yerel SHAP grafiği."
+    ],
+    [
+     "**Vurgula:** Şekil 3'te taralı sütunların ne kadar yüksek olduğunu göster. Karmaşıklık matrisinde DDoS ile DoS'un karıştığı kutuları göster. Yerel SHAP'te açıklamanın mantıklı olduğunu vurgula (UDP saldırısı → UDP özelliği)."
+    ],
+    [
+     "**İngilizce söyleyebileceğin:** “The hatched bars are the single-stage model: it raises far more false alarms.” / “Here the model labelled the record as DDoS UDP flood mainly because the UDP flag is set and the protocol type is 17, which is UDP. So the explanation makes sense.”"
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Şekil 2 – Aşama bazında macro F1"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\model_comparison.png",
+   "width": 560,
+   "ratio": 0.3
+  },
+  {
+   "type": "p",
+   "text": "Her veri seti için üç modelin dört skoru yan yana: Aşama 1, Aşama 2, Aşama 3 ve zincir. Sütun ne kadar yüksekse o kadar iyi. Okunacak mesaj: sağa doğru (daha ayrıntılı sınıflandırma) skorlar düşüyor; mavi (XGBoost) hemen her yerde en yüksek."
+  },
+  {
+   "type": "h2",
+   "text": "Şekil 3 – Çok aşamalı ve tek aşamalı"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\multi_vs_single.png",
+   "width": 560,
+   "ratio": 0.5076923076923077
+  },
+  {
+   "type": "p",
+   "text": "Üst satır: yanlış alarm oranı (logaritmik eksen, düşük daha iyi). Düz sütun çok aşamalı, taralı sütun tek aşamalı. Taralı sütunların çok daha yüksek olması, tek aşamalı modelin normal trafiğe çok daha sık alarm verdiğini gösterir. Alt satır: alt tür macro F1 (yüksek daha iyi)."
+  },
+  {
+   "type": "h2",
+   "text": "Karmaşıklık matrisi (Aşama 2)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\confusion_stage2_ciciot2023.png",
+   "width": 330,
+   "ratio": 0.8028785982478097
+  },
+  {
+   "type": "p",
+   "text": "Satır = gerçek kategori, sütun = tahmin. Her satır kendi içinde 1'e normalleştirildi; köşegen o sınıfın doğru bulunma oranı (recall). Köşegen dışındaki kutular karışmaları gösterir: örn. CIC-IoT-2023'te gerçek DDoS'ların %12'si DoS, gerçek DoS'ların %15'i DDoS sanılıyor."
+  },
+  {
+   "type": "h2",
+   "text": "Alt tür ısı haritası (Aşama 3)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\perclass_stage3_iomt2024.png",
+   "width": 330,
+   "ratio": 0.537525354969574
+  },
+  {
+   "type": "p",
+   "text": "Her satır bir alt tür, her sütun bir model; kutudaki sayı o alt türün F1 değeri. Kırmızı = zayıf, yeşil = iyi; en zayıflar en üstte. Hangi saldırıların ayırt edilmesinin zor olduğunu (örn. port taraması, OS taraması) bir bakışta gösterir."
+  },
+  {
+   "type": "h2",
+   "text": "SHAP beeswarm (Aşama 1)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\shap\\ciciot2023_stage1_beeswarm.png",
+   "width": 380,
+   "ratio": 0.7733333333333333
+  },
+  {
+   "type": "p",
+   "text": "Her nokta bir test kaydı. Yatay konum: o özelliğin karara katkısı (sağ = saldırıya doğru, sol = normale doğru). Renk: özelliğin değeri (kırmızı yüksek, mavi düşük). Özellikler önem sırasına göre yukarıdan aşağı dizilir. Örn. rst_count yüksekken (kırmızı) noktalar solda."
+  },
+  {
+   "type": "h2",
+   "text": "Tek bir alarmın açıklaması (yerel SHAP)"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\shap\\ciciot2023_local.png",
+   "width": 380,
+   "ratio": 0.5726351351351351
+  },
+  {
+   "type": "p",
+   "text": "Tek bir kaydın neden 'DDoS-UDP flood' dendiğini gösterir. Mavi çubuklar kararı bu alt türe iter, kırmızılar uzaklaştırır. Burada en güçlü neden UDP = 1 ve Protocol Type = 17 (UDP): mantıklı ve savunulabilir bir açıklama."
+  },
+  {
+   "type": "h2",
+   "text": "CNN eğitim eğrileri"
+  },
+  {
+   "type": "image",
+   "path": "D:\\bitirme-projesi\\results\\figures\\report\\cnn_training.png",
+   "width": 560,
+   "ratio": 0.25593065693430656
+  },
+  {
+   "type": "p",
+   "text": "Her epoch sonunda doğrulama setindeki macro F1. Yıldız, saklanan modeli (en düşük doğrulama kaybı) gösterir. Eğrilerin düzleşmesi modelin daha fazla öğrenmediğini, erken durdurmanın doğru çalıştığını gösterir."
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "8. Hocanın sorabileceği sorular (İngilizce cevaplarıyla)"
+  },
+  {
+   "type": "h2",
+   "text": "Neden accuracy değil macro F1? (Why macro F1 and not accuracy?)"
+  },
+  {
+   "type": "p",
+   "text": "Veride sınıflar çok dengesiz (CIC-IoT-2023'te DDoS milyonlarca, web saldırısı birkaç bin satır). Accuracy büyük sınıflara bakar ve %99 gibi yanıltıcı değerler verir. Macro F1 her sınıfı eşit sayar, küçük sınıflardaki başarısızlığı gizlemez."
+  },
+  {
+   "type": "note",
+   "text": "EN: Classes are very imbalanced (millions of DDoS rows vs a few thousand web attacks in CIC-IoT-2023). Accuracy follows the large classes and gives misleading values like 99%. Macro F1 counts every class equally and does not hide failure on small classes."
+  },
+  {
+   "type": "h2",
+   "text": "IoMT Aşama 2'de 0,999 fazla iyi değil mi? (Isn't 0.999 on IoMT Stage 2 too good?)"
+  },
+  {
+   "type": "p",
+   "text": "Bu aşamada sadece 3 kategori var: DoS, MQTT ve Recon. Bunlar protokol düzeyinde farklı trafikler (paket seli, mesajlaşma protokolü, port taraması), ayırmak gerçekten kolay. Üç model de aynı sonucu buluyor, modeller yine de birkaç yüz hata yapıyor ve eğitim/test arasında ortak satır yok. Zor olan alt tür aşamasında skor 0,68–0,78."
+  },
+  {
+   "type": "note",
+   "text": "EN: This stage has only 3 categories: DoS, MQTT and Recon. They differ at protocol level (packet flood, messaging protocol, port scan), so they are genuinely easy to separate. All three models agree, they still make a few hundred errors, and no row is shared by train and test. On the hard subtype stage the score is 0.68–0.78."
+  },
+  {
+   "type": "h2",
+   "text": "CIC-IoT-2023'te skorlar neden düşük? (Why are scores lower on CIC-IoT-2023?)"
+  },
+  {
+   "type": "p",
+   "text": "Literatürdeki %99'luk sonuçların bir kısmı kopya satırlar ve sızıntı kolonları temizlenmeden elde ediliyor. Biz %40 kopyayı ve IAT sızıntısını temizledik. Kalan zorluk gerçek: DDoS ve DoS saldırıları neredeyse aynı trafik üretiyor, fark sadece saldırgan sayısında ve bu bilgi pencere özetinde yok."
+  },
+  {
+   "type": "note",
+   "text": "EN: Some of the 99% results in the literature are obtained without removing duplicate rows and leaking columns. We removed 40% duplicates and the IAT leak. The remaining difficulty is real: DDoS and DoS produce almost the same traffic; the difference is the number of attackers, which a window summary does not capture."
+  },
+  {
+   "type": "h2",
+   "text": "CIC-IoT-2023'te tek aşamalı model neden alt türde biraz daha iyi? (Why is single-stage slightly better on CIC-IoT-2023 subtypes?)"
+  },
+  {
+   "type": "p",
+   "text": "Zincirde Aşama 2'nin DDoS/DoS karışması Aşama 3'e taşınıyor. Ama tek aşamalı model normal trafiğin %21'ine alarm veriyor, çok aşamalı ise %0,16'sına. Gerçek kullanımda bu fark çok daha önemli. Sonucu gizlemiyoruz, ödünleşim olarak raporluyoruz."
+  },
+  {
+   "type": "note",
+   "text": "EN: In the chain, the Stage 2 DDoS/DoS confusion carries into Stage 3. But the single-stage model raises an alarm on 21% of benign traffic, the multi-stage one on 0.16%. In practice this difference matters far more. We do not hide the result; we report it as a trade-off."
+  },
+  {
+   "type": "h2",
+   "text": "KNN neden en zayıf? (Why is KNN the weakest?)"
+  },
+  {
+   "type": "p",
+   "text": "KNN her tahminde tüm referans kayıtlarla mesafe hesaplar; milyonlarca satırda bu ancak sınıf başına 20.000 örnekle mümkün (CIC-IoT-2023 Aşama 1'de referans 40,000 satır). Ayrıca tüm özellikleri eşit ağırlıkta kullanır; XGBoost ise önemli özellikleri kendisi seçer."
+  },
+  {
+   "type": "note",
+   "text": "EN: KNN computes distances to all reference rows for every prediction; on millions of rows this is only possible with 20,000 rows per class (CIC-IoT-2023 Stage 1 reference: 40,000 rows). It also weighs all features equally, while XGBoost selects the important ones itself."
+  },
+  {
+   "type": "h2",
+   "text": "CNN neden CIC-IoT-2023'te 1. epoch'u sakladı? (Why did the CNN keep epoch 1 on CIC-IoT-2023?)"
+  },
+  {
+   "type": "p",
+   "text": "1,8 milyon eğitim satırı ve batch 1024 ile tek epoch yaklaşık 1.700 ağırlık güncellemesi demek; model ilk epoch'ta öğreniyor, sonra doğrulama skoru düz kalıyor (Şekil: CNN eğitim eğrileri). Erken durdurma tam da bunun için var."
+  },
+  {
+   "type": "note",
+   "text": "EN: With 1.8 million training rows and batch 1024, one epoch is about 1,700 weight updates; the model learns in the first epoch and the validation score stays flat afterwards (see CNN training curves). This is exactly what early stopping is for."
+  },
+  {
+   "type": "h2",
+   "text": "Veri sızıntısı olmadığını nasıl biliyoruz? (How do we know there is no data leakage?)"
+  },
+  {
+   "type": "p",
+   "text": "(1) Eğitim/doğrulama/test arasında ortak satır sayısı 0 (hash ile kontrol). (2) Sızıntı kolonları tek-özellik testiyle bulunup çıkarıldı. (3) Ölçekleyici sadece eğitim verisinden öğrenildi. (4) SHAP'te tek bir özellik baskın değil (en etkili özelliğin payı üçte birin altında)."
+  },
+  {
+   "type": "note",
+   "text": "EN: (1) Rows shared by train/validation/test: 0 (checked with hashes). (2) Leaking columns were found with a single-feature test and removed. (3) The scaler was learned from training data only. (4) In SHAP no single feature dominates (the top feature carries less than a third of the attribution)."
+  },
+  {
+   "type": "h2",
+   "text": "Neden 70/10/20? (Why 70/10/20?)"
+  },
+  {
+   "type": "p",
+   "text": "Hocamızın isteği; ayrıca standart bir oran. Ayrı bir doğrulama seti sayesinde erken durdurma ve k seçimi test setine hiç dokunmadan yapıldı, test skorları tarafsız kaldı."
+  },
+  {
+   "type": "note",
+   "text": "EN: It was the supervisor's request and is a standard ratio. A separate validation split let us do early stopping and choose k without touching the test split, so the test scores stay unbiased."
+  },
+  {
+   "type": "h2",
+   "text": "Sonraki adımlar neler? (What are the next steps?)"
+  },
+  {
+   "type": "p",
+   "text": "LIME ile ikinci bir açıklama yöntemi ve SHAP ile karşılaştırma; tezin Yöntem ve Bulgular bölümlerinin yazımı; makale taslağı."
+  },
+  {
+   "type": "note",
+   "text": "EN: LIME as a second explanation method and comparison with SHAP; writing the thesis Method and Results chapters; a paper draft."
+  }
+ ]
+}
